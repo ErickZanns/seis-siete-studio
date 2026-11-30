@@ -25,16 +25,16 @@ img {
 }
 
 /* =========================================
-   1. HERO (FONDO GIF + TV + BOTONES)
+1. HERO (FONDO GIF + TV + BOTONES)
    ========================================= */
 .hero {
   position: relative;
   width: 100%;
-  background-image: url("/imagenes/Anthony Trabajos/images/Comp\ 1_2.gif");
+  background-image: url("../../imagenes/Anthony Trabajos/images/Comp 1_2.gif");
   background-repeat: no-repeat;
   background-position: top left;
-width: 1920px;
-height: 1080px;
+  width: 1920px;
+  height: 1080px;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -87,10 +87,10 @@ height: 1080px;
 }
 
 /* =========================================
-   2. SECCIÓN CENTRAL (FOTO + PERIÓDICO + REPRODUCTOR)
+2. SECCIÓN CENTRAL (FOTO + PERIÓDICO + REPRODUCTOR)
    ========================================= */
 .about-section {
-  background-image: url("/imagenes/Anthony Trabajos/images/fondo.png");
+  background-image: url("../../imagenes/Anthony Trabajos/images/fondo.png");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -295,7 +295,7 @@ height: 1080px;
 }
 
 /* =========================================
-   3. SECCIÓN PROYECTOS
+3. SECCIÓN PROYECTOS
    ========================================= */
 .projects-section {
   position: relative;
@@ -378,7 +378,7 @@ height: 1080px;
 }
 
 /* =========================================
-   4. FOOTER ESTILO RECORTE EDITORIAL
+4. FOOTER ESTILO RECORTE EDITORIAL
    ========================================= */
 .site-footer {
   background-color: #16181d;
@@ -435,7 +435,7 @@ height: 1080px;
 }
 
 /* =========================================
-   5. RESPONSIVE
+5. RESPONSIVE
    ========================================= */
 @media (max-width: 980px) {
   .about-grid {

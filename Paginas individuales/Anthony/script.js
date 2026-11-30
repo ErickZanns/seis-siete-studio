@@ -2,14 +2,14 @@ const tracks = [
   {
     title: "Pain (Remastered)",
     artist: "Boy Harsher",
-    src: "/images/Boy Harsher - Pain (Remastered - Official Audio).mp3",
-    cover: "/images/boyharsher.jpg"
+    src: "../../imagenes/Anthony Trabajos/images/Boy Harsher - Pain (Remastered - Official Audio).mp3",
+    cover: "../../imagenes/Anthony Trabajos/images/boyharsher.jpg"
   },
   {
     title: "Cigarettes out the Window",
     artist: "TV Girl",
-    src: "/images/Tv girl - Cigarettes out the window.mp3",
-    cover: "/images/tvgirl.jpg"
+    src: "../../imagenes/Anthony Trabajos/images/Tv girl - Cigarettes out the window.mp3",
+    cover: "../../imagenes/Anthony Trabajos/images/tvgirl.jpg"
   }
 ];
 
