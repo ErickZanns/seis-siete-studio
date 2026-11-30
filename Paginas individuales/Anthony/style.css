@@ -30,7 +30,7 @@ img {
 .hero {
   position: relative;
   width: 100%;
-  background-image: url("/images/Comp%201_2.gif");
+  background-image: url("/imagenes/Anthony Trabajos/images/Comp\ 1_2.gif");
   background-repeat: no-repeat;
   background-position: top left;
 width: 1920px;
@@ -90,7 +90,7 @@ height: 1080px;
    2. SECCIÓN CENTRAL (FOTO + PERIÓDICO + REPRODUCTOR)
    ========================================= */
 .about-section {
-  background-image: url("/images/fondo.png");
+  background-image: url("/imagenes/Anthony Trabajos/images/fondo.png");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
