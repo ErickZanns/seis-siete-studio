@@ -5,6 +5,7 @@
   --negro: #141414;
   --crema: #f7f6f2;
   --blanco: #ffffff;
+  --azul-gato: #1d4ed8;
 }
 
 * {
@@ -20,7 +21,7 @@ body {
   padding: 18px;
 }
 
-/* Contenedor exterior redondeado con marco rosa como la imagen 1 */
+/* Contenedor exterior redondeado con marco rosa */
 .marco-pagina {
   max-width: 1260px;
   margin: 0 auto;
@@ -96,6 +97,7 @@ body {
   grid-template-columns: 1.15fr 0.85fr;
   background: var(--blanco);
   border-bottom: 3px solid var(--negro);
+  min-height: 490px;
 }
 
 .hero-texto {
@@ -111,7 +113,6 @@ body {
   margin-bottom: 10px;
 }
 
-/* Titular grueso estilo graffiti / sticker de la imagen 2 */
 .titulo-bubble {
   font-family: "Anton", sans-serif;
   font-size: clamp(3.6rem, 7vw, 5.8rem);
@@ -196,7 +197,7 @@ body {
   font-weight: 600;
 }
 
-/* Lado derecho: Avatar con fondo cian, lima y stickers */
+/* Lado derecho: Avatar */
 .hero-avatar-box {
   position: relative;
   background: radial-gradient(circle at 30% 30%, var(--cian) 0%, #0ea5e9 55%, var(--rosa) 100%);
@@ -269,10 +270,31 @@ body {
 }
 
 /* =========================================================
-   SECCIONES GENERALES
+   PROPORCIONES Y ALTURAS DE SECCIONES (<section>)
    ========================================================= */
 .seccion-bloque {
-  padding: 44px 36px;
+  padding: 48px 36px;
+}
+
+.seccion-3d {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.seccion-posters {
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.seccion-multimedia {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .cabecera-seccion {
@@ -329,6 +351,10 @@ body {
   transform: translateY(-4px);
 }
 
+.obra-ampliable {
+  cursor: pointer;
+}
+
 .bg-lima {
   background: var(--lima);
 }
@@ -344,6 +370,7 @@ body {
   border-radius: 16px;
   border: 2px solid var(--negro);
   background: var(--negro);
+  display: block;
 }
 
 .card-pie {
@@ -361,6 +388,7 @@ body {
   color: var(--blanco);
   padding: 4px 10px;
   border-radius: 999px;
+  display: inline-block;
 }
 
 .card-pie h3 {
@@ -378,13 +406,15 @@ body {
   display: grid;
   place-items: center;
   font-weight: 800;
+  flex-shrink: 0;
 }
 
 /* =========================================================
    BANNER MANIFIESTO ("BIGGER BRIGHTER BOLDER")
    ========================================================= */
 .banner-manifiesto {
-  margin: 0 36px;
+  margin: 8px 36px;
+  min-height: 170px;
   border-radius: 26px;
   border: 3px solid var(--negro);
   display: grid;
@@ -469,7 +499,7 @@ body {
   box-shadow: 6px 6px 0 var(--negro);
 }
 
-/* Proporción exacta vertical A4 (1 : 1.414) */
+/* Proporción vertical A4 (1 : 1.414) */
 .marco-a4 {
   position: relative;
   width: 100%;
@@ -515,27 +545,168 @@ body {
 }
 
 /* =========================================================
-   SECCIÓN 3: AUDIO Y VIDEO
+   SECCIÓN 3: AUDIO Y VIDEO (FONDO DEGRADADO CIAN / AZUL / ROSA)
    ========================================================= */
 .grid-multimedia {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: 1.1fr 1.15fr;
   gap: 24px;
+  align-items: stretch;
 }
 
 .card-media {
   border: 3px solid var(--negro);
   border-radius: 24px;
-  padding: 24px;
+  padding: 26px;
   box-shadow: 6px 6px 0 var(--negro);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
+  min-height: 360px;
 }
 
-.bg-negro-y2k {
-  background: var(--negro);
-  color: var(--blanco);
+/* Degradado cian -> azul -> rosa igual al hero/avatar */
+.card-audio-gato {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, var(--cian) 0%, #0ea5e9 52%, var(--rosa) 100%);
+  color: var(--negro);
+}
+
+.card-audio-gato h3,
+.card-audio-gato p {
+  position: relative;
+  z-index: 2;
+  color: var(--negro);
+}
+
+.audio-top-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.estado-ritmo {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--negro);
+  border: 2px solid var(--negro);
+}
+
+.card-audio-gato.reproduciendo .estado-ritmo {
+  background: var(--lima);
+  color: var(--negro);
+}
+
+.escenario-gato-musica {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 225px;
+  margin: 8px 0 14px;
+  border-radius: 18px;
+  border: 2.5px solid var(--negro);
+  background: radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.35), transparent 55%),
+    linear-gradient(135deg, var(--cian) 0%, #0ea5e9 52%, var(--rosa) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  --cabeza-rot: 0deg;
+  --cabeza-y: 0px;
+  --cabeza-escala: 1;
+  --onda-escala: 1;
+}
+
+/* Ondas circulares: colores azul y negro del gato */
+.ondas-musica-grupo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.card-audio-gato.reproduciendo .ondas-musica-grupo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.onda-sonido {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(calc(0.75 * var(--onda-escala)));
+}
+
+.onda-azul-1,
+.onda-azul-2 {
+  border: 3px solid var(--azul-gato);
+}
+
+.onda-negro-1,
+.onda-negro-2 {
+  border: 3px solid var(--negro);
+}
+
+.card-audio-gato.reproduciendo .onda-azul-1 {
+  animation: pulsoOndaRitmo 1.3s infinite ease-out 0s;
+}
+
+.card-audio-gato.reproduciendo .onda-negro-1 {
+  animation: pulsoOndaRitmo 1.3s infinite ease-out 0.32s;
+}
+
+.card-audio-gato.reproduciendo .onda-azul-2 {
+  animation: pulsoOndaRitmo 1.3s infinite ease-out 0.65s;
+}
+
+.card-audio-gato.reproduciendo .onda-negro-2 {
+  animation: pulsoOndaRitmo 1.3s infinite ease-out 0.98s;
+}
+
+@keyframes pulsoOndaRitmo {
+  0% {
+    opacity: 0.95;
+    transform: scale(calc(0.72 * var(--onda-escala)));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(calc(2.15 * var(--onda-escala)));
+  }
+}
+
+.gato-cabeza-wrapper {
+  position: relative;
+  z-index: 2;
+  transform: translateY(var(--cabeza-y)) rotate(var(--cabeza-rot)) scale(var(--cabeza-escala));
+  transform-origin: center 65%;
+  transition: transform 0.05s linear;
+}
+
+.gato-musica-img {
+  width: 162px;
+  height: 162px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 2.5px solid var(--negro);
+  box-shadow: 4px 4px 0 var(--negro);
+  display: block;
+  background: var(--blanco);
 }
 
 .bg-rosa-y2k {
@@ -549,12 +720,13 @@ body {
   font-weight: 800;
   padding: 4px 12px;
   border-radius: 999px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .tag-lima {
   background: var(--lima);
   color: var(--negro);
+  border: 1.5px solid var(--negro);
 }
 
 .tag-negro {
@@ -570,25 +742,30 @@ body {
 
 .card-media h3 {
   font-size: 1.35rem;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .card-media p {
   font-size: 0.94rem;
-  opacity: 0.9;
-  margin-bottom: 18px;
+  opacity: 0.92;
+  margin-bottom: 12px;
 }
 
 .reproductor-audio {
+  position: relative;
+  z-index: 2;
   width: 100%;
   border-radius: 999px;
 }
 
 .reproductor-video {
   width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: 16px;
   border: 2px solid var(--negro);
   background: var(--negro);
+  display: block;
 }
 
 /* =========================================================
@@ -596,7 +773,8 @@ body {
    ========================================================= */
 .panel-generativo {
   background: var(--blanco);
-  margin: 0 36px 36px;
+  margin: 8px 36px 36px;
+  min-height: 520px;
   border: 3px solid var(--negro);
   border-radius: 26px;
   box-shadow: 8px 8px 0 var(--cian);
@@ -691,7 +869,8 @@ body {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 28px;
-  padding: 36px;
+  padding: 40px 36px;
+  min-height: 360px;
   background: var(--blanco);
   border-top: 3px solid var(--negro);
   align-items: center;
@@ -742,16 +921,219 @@ body {
 }
 
 /* =========================================================
+   PIE DE PÁGINA ILUSTRATIVO (TARJETA LIMA + IMAGEN DEL GATO + 3 ICONOS)
+   ========================================================= */
+.footer-y2k-ilustrado {
+  background: var(--negro);
+  color: var(--blanco);
+  border-top: 3px solid var(--negro);
+  padding: 36px 36px 26px;
+}
+
+.footer-superior {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.footer-tarjeta-amarilla {
+  background: var(--lima);
+  color: var(--negro);
+  border: 3px solid var(--negro);
+  border-radius: 22px;
+  padding: 26px 28px;
+  box-shadow: 6px 6px 0 var(--rosa);
+}
+
+.footer-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: var(--negro);
+  color: var(--lima);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.footer-tarjeta-amarilla h3 {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+.footer-tarjeta-amarilla p {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--negro);
+}
+
+.footer-personaje-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 195px;
+  background: radial-gradient(circle at 25% 25%, var(--cian) 0%, #0ea5e9 55%, var(--rosa) 100%);
+  border-radius: 22px;
+  border: 3px solid var(--negro);
+  padding: 14px;
+}
+
+.gato-footer-img {
+  width: 155px;
+  height: 155px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2.5px solid var(--negro);
+  box-shadow: 4px 4px 0 var(--negro);
+  display: block;
+  background: var(--blanco);
+}
+
+.footer-inferior {
+  padding-top: 20px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-marca-min strong {
+  font-family: "Anton", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.8px;
+  display: block;
+}
+
+.footer-marca-min span {
+  color: var(--lima);
+  margin: 0 2px;
+}
+
+.footer-marca-min > span:last-child {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.84rem;
+}
+
+/* 3 logos decorativos (no interactivos / sin enlaces) */
+.footer-redes-3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icono-red-social {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--blanco);
+  color: var(--negro);
+  border: 2.5px solid var(--lima);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer-copy {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+}
+
+/* =========================================================
+   LIGHTBOX (VISTA AMPLIADA)
+   ========================================================= */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.84);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.lightbox-overlay.activo {
+  display: flex;
+}
+
+.lightbox-caja {
+  position: relative;
+  background: var(--blanco);
+  border: 3px solid var(--negro);
+  border-radius: 24px;
+  padding: 20px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 8px 8px 0 var(--lima);
+}
+
+.lightbox-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--negro);
+  background: var(--rosa);
+  color: var(--blanco);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.lightbox-media-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 2px solid var(--negro);
+  background: var(--negro);
+  max-height: 70vh;
+}
+
+.lightbox-media-wrap img {
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-pie h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 @media (max-width: 900px) {
-
   .hero-editorial,
   .grid-blender-horizontal,
   .banner-manifiesto,
   .grid-multimedia,
   .estudio-grid,
-  .seccion-contacto-y2k {
+  .seccion-contacto-y2k,
+  .footer-superior {
     grid-template-columns: 1fr;
   }
 
@@ -760,15 +1142,24 @@ body {
     border-top: 3px solid var(--negro);
   }
 
+  .seccion-bloque {
+    padding: 34px 20px;
+    min-height: auto;
+  }
+
   .panel-generativo,
   .banner-manifiesto {
     margin-left: 18px;
     margin-right: 18px;
   }
+
+  .footer-y2k-ilustrado {
+    padding: 28px 20px 22px;
+  }
 }
 
 /* =========================================================
-   9 ESTRELLAS ROCKERAS AGRUPADAS EN 3 RACIMOS
+   9 ESTRELLAS ROCKERAS REORGANIZADAS EN 3 GRUPOS
    ========================================================= */
 .estrellas-rokeras-bg {
   position: fixed;
@@ -782,31 +1173,30 @@ body {
 
 .grupo-estrellas {
   position: absolute;
-  width: 240px;
-  height: 210px;
-  opacity: 0.42;
-  filter: drop-shadow(3px 3px 0px rgba(20, 20, 20, 0.25));
+  width: 220px;
+  height: 190px;
+  opacity: 0.36;
+  filter: drop-shadow(3px 3px 0px rgba(20, 20, 20, 0.22));
   transition:
-    top 0.5s ease,
-    left 0.5s ease,
-    right 0.5s ease,
+    top 0.55s ease,
+    left 0.55s ease,
+    right 0.55s ease,
     opacity 0.25s ease;
 }
 
-/* Posiciones base separadas para cada racimo */
 #rock-group-1 {
-  top: 5%;
-  left: 1.5%;
+  top: 4%;
+  left: 1%;
 }
 
 #rock-group-2 {
-  top: 42%;
-  right: 1.5%;
+  top: 45%;
+  right: 1%;
 }
 
 #rock-group-3 {
-  top: 74%;
-  left: 2%;
+  top: 76%;
+  left: 1.5%;
 }
 
 .estrella-item {
@@ -816,80 +1206,72 @@ body {
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.grupo-estrellas.reubicando {
-  opacity: 0;
-  transform: scale(0.3) rotate(45deg) !important;
-}
-
-/* Distribución Racimo 1 (Arriba izquierda: 1 grande derecha, 1 mediana izq, 1 chica abajo) */
 .star-g1-a {
-  width: 64px;
-  top: 18px;
-  left: 8px;
-  transform: rotate(-14deg);
+  width: 52px;
+  top: 12px;
+  left: 12px;
+  transform: rotate(-12deg);
 }
 
 .star-g1-b {
-  width: 118px;
-  top: 0px;
-  left: 82px;
-  transform: rotate(12deg);
+  width: 96px;
+  top: 6px;
+  left: 74px;
+  transform: rotate(10deg);
 }
 
 .star-g1-c {
-  width: 46px;
-  top: 96px;
-  left: 42px;
-  transform: rotate(22deg);
+  width: 40px;
+  top: 94px;
+  left: 48px;
+  transform: rotate(20deg);
 }
 
-/* Distribución Racimo 2 (Medio derecha: 1 grande izq, 1 mediana der, 1 chica abajo) */
 .star-g2-a {
-  width: 105px;
-  top: 14px;
-  left: 26px;
-  transform: rotate(-10deg);
+  width: 92px;
+  top: 10px;
+  left: 24px;
+  transform: rotate(-8deg);
 }
 
 .star-g2-b {
-  width: 58px;
-  top: 48px;
-  left: 144px;
-  transform: rotate(18deg);
+  width: 50px;
+  top: 52px;
+  left: 132px;
+  transform: rotate(15deg);
 }
 
 .star-g2-c {
-  width: 42px;
-  top: 122px;
-  left: 96px;
-  transform: rotate(-20deg);
+  width: 38px;
+  top: 112px;
+  left: 86px;
+  transform: rotate(-18deg);
 }
 
-/* Distribución Racimo 3 (Abajo izquierda: 1 grande der, 1 mediana izq, 1 chica arriba) */
 .star-g3-a {
-  width: 102px;
-  top: 44px;
-  left: 98px;
-  transform: rotate(8deg);
+  width: 88px;
+  top: 36px;
+  left: 86px;
+  transform: rotate(9deg);
 }
 
 .star-g3-b {
-  width: 56px;
-  top: 68px;
-  left: 32px;
-  transform: rotate(-16deg);
+  width: 48px;
+  top: 66px;
+  left: 22px;
+  transform: rotate(-14deg);
 }
 
 .star-g3-c {
-  width: 38px;
-  top: 18px;
-  left: 74px;
-  transform: rotate(25deg);
+  width: 36px;
+  top: 12px;
+  left: 62px;
+  transform: rotate(22deg);
 }
 
 @media (max-width: 768px) {
   .grupo-estrellas {
-    opacity: 0.22;
-    transform: scale(0.75);
+    opacity: 0.18;
+    transform: scale(0.7);
   }
 }
