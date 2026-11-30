@@ -295,7 +295,7 @@ img {
 }
 
 /* =========================================
-3. SECCIÓN PROYECTOS
+3. SECCIÓN PROYECTOS + CANVAS + CONTACTO
    ========================================= */
 .projects-section {
   position: relative;
@@ -377,6 +377,281 @@ img {
   transform: rotate(-9deg);
 }
 
+/* Mesa de Collage / Canvas interactivo */
+.zine-workbench {
+  max-width: 1020px;
+  margin: 76px auto 0;
+  background-color: #f4efe6;
+  border: 3px solid #141414;
+  box-shadow: 10px 10px 0 #141414;
+  padding: 24px;
+}
+
+.zine-header-bar {
+  border-bottom: 2px solid #141414;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.zine-tag {
+  display: inline-block;
+  background: #8c2d2d;
+  color: #f4efe6;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.4px;
+  padding: 3px 8px;
+  margin-bottom: 6px;
+}
+
+.zine-heading {
+  font-family: "Impact", "Arial Narrow", sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: 1.5px;
+  color: #141414;
+}
+
+.zine-sub {
+  font-size: 0.88rem;
+  color: #2b2b2b;
+  margin-top: 4px;
+}
+
+.canvas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.zine-tool-btn {
+  border: 2px solid #141414;
+  background: #f4efe6;
+  color: #141414;
+  font-weight: bold;
+  font-size: 0.78rem;
+  letter-spacing: 0.6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #141414;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.zine-tool-btn:hover {
+  background: #e5c12b;
+}
+
+.zine-tool-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #141414;
+}
+
+.zine-tool-accent {
+  background: #8c2d2d;
+  color: #f4efe6;
+}
+
+.zine-tool-accent:hover {
+  background: #a63232;
+}
+
+.zine-tool-reset {
+  background: #141414;
+  color: #f4efe6;
+}
+
+.zine-tool-reset:hover {
+  background: #2f2f2f;
+}
+
+.canvas-frame-box {
+  border: 2px solid #141414;
+  background: #141414;
+  overflow: hidden;
+}
+
+#nessu-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+#nessu-canvas:active {
+  cursor: grabbing;
+}
+
+/* Formulario Clasificado de Contacto */
+.classified-contact {
+  max-width: 820px;
+  margin: 68px auto 0;
+}
+
+.classified-sheet {
+  background-color: #f4efe6;
+  border: 3px solid #141414;
+  box-shadow: 10px 10px 0 #8c2d2d;
+  padding: 26px;
+}
+
+.classified-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 2px dashed #141414;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.starburst-badge {
+  min-width: 92px;
+  height: 92px;
+  background: #8c2d2d;
+  color: #e5c12b;
+  border: 2px solid #141414;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(-6deg);
+  box-shadow: 4px 4px 0 #141414;
+}
+
+.starburst-badge span {
+  font-family: "Impact", "Arial Narrow", sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.starburst-badge small {
+  font-size: 0.68rem;
+  font-weight: bold;
+  color: #f4efe6;
+  margin-top: 3px;
+}
+
+.classified-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 1.3px;
+  background: #e5c12b;
+  color: #141414;
+  border: 1px solid #141414;
+  padding: 2px 7px;
+  margin-bottom: 6px;
+}
+
+.classified-headline h3 {
+  font-family: "Impact", "Arial Narrow", sans-serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  letter-spacing: 1px;
+  color: #141414;
+}
+
+.classified-headline p {
+  font-size: 0.88rem;
+  color: #262626;
+  margin-top: 4px;
+}
+
+.classified-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 0.76rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #141414;
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  background: #ffffff;
+  color: #141414;
+  border: 2px solid #141414;
+  padding: 10px 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  border-color: #8c2d2d;
+  box-shadow: 3px 3px 0 #e5c12b;
+}
+
+.classified-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.classified-submit,
+.classified-copy {
+  border: 2px solid #141414;
+  font-weight: bold;
+  font-size: 0.84rem;
+  letter-spacing: 0.8px;
+  padding: 11px 16px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #141414;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.classified-submit {
+  background: #8c2d2d;
+  color: #f4efe6;
+}
+
+.classified-submit:hover {
+  background: #a63232;
+}
+
+.classified-copy {
+  background: #e5c12b;
+  color: #141414;
+}
+
+.classified-copy:hover {
+  filter: brightness(1.05);
+}
+
+.classified-submit:active,
+.classified-copy:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #141414;
+}
+
+.classified-status {
+  min-height: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #8c2d2d;
+}
+
 /* =========================================
 4. FOOTER ESTILO RECORTE EDITORIAL
    ========================================= */
@@ -394,7 +669,7 @@ img {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 18px;
 }
 
 .footer-brand {
@@ -409,17 +684,52 @@ img {
   font-size: 0.82rem;
 }
 
+.footer-social-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #f3efe6;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: bold;
+  background: #22252d;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 7px 11px;
+  border-radius: 4px;
+  transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.footer-contact-pill:hover {
+  color: #141414;
+  background: #f4c430;
+  border-color: #f4c430;
+  transform: translateY(-2px);
+}
+
+.footer-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
 .footer-links a {
   color: #f3efe6;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: bold;
   transition: color 0.2s ease;
 }
@@ -498,5 +808,14 @@ img {
     position: static;
     margin: 0 auto 16px;
     width: 110px;
+  }
+
+  .classified-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-row-two {
+    grid-template-columns: 1fr;
   }
 }

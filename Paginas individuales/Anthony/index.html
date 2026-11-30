@@ -129,16 +129,89 @@
         </figure>  
       </div>
 
-            <div class="projects-row row-editorial">
+      <div class="projects-row row-editorial">
         <figure class="project-item tilt-right-sm">
           <img src="../../imagenes/Anthony Trabajos/images/Página 2.png" alt="Diseño editorial UX y UI Nessu Studio" />
         </figure>
+      </div>
+    </div>
 
+    <!-- MESA DE COLLAGE INTERACTIVA (CANVAS) -->
+    <div class="zine-workbench" id="mesa-collage">
+      <div class="zine-header-bar">
+        <span class="zine-tag">EDICIÓN ESPECIAL · MESA DE COLLAGE</span>
+        <h3 class="zine-heading">ARMA TU RECORTE NESSU</h3>
+        <p class="zine-sub">Arrastra las piezas dentro del lienzo o añade recortes de fanzine, cine y flyers.</p>
       </div>
 
+      <div class="canvas-toolbar">
+        <button type="button" class="zine-tool-btn" id="canvas-add-quote">+ RECORTE FRASE</button>
+        <button type="button" class="zine-tool-btn" id="canvas-add-star">+ SELLO "OJO"</button>
+        <button type="button" class="zine-tool-btn" id="canvas-add-frame">+ MARCO CINE</button>
+        <button type="button" class="zine-tool-btn zine-tool-accent" id="canvas-palette">CAMBIAR PALETA</button>
+        <button type="button" class="zine-tool-btn zine-tool-reset" id="canvas-reset">REINICIAR</button>
+      </div>
+
+      <div class="canvas-frame-box">
+        <canvas id="nessu-canvas" width="960" height="440" aria-label="Lienzo interactivo estilo fanzine y collage"></canvas>
+      </div>
+    </div>
+
+    <!-- FORMULARIO CLASIFICADO DE CONTACTO -->
+    <div class="classified-contact" id="contacto">
+      <div class="classified-sheet">
+        <div class="classified-top">
+          <div class="starburst-badge">
+            <span>OJO</span>
+            <small>ENCARGOS</small>
+          </div>
+          <div class="classified-headline">
+            <span class="classified-kicker">AVISO CLASIFICADO · NESSU STUDIO</span>
+            <h3>¿NECESITAS UN DISEÑADOR?</h3>
+            <p>Flyers, pósters, identidad visual, motion o web. Escribe tu idea y la volvemos forma.</p>
+          </div>
+        </div>
+
+        <form id="nessu-contact-form" class="classified-form">
+          <div class="form-row-two">
+            <div class="field-group">
+              <label for="contact-name">TU NOMBRE / MARCA</label>
+              <input type="text" id="contact-name" name="name" placeholder="Ej. Proyecto / Nombre" required />
+            </div>
+
+            <div class="field-group">
+              <label for="contact-type">TIPO DE PIEZA</label>
+              <select id="contact-type" name="type">
+                <option value="Póster / Flyer Editorial">Póster / Flyer Editorial</option>
+                <option value="Identidad Visual / Marca">Identidad Visual / Marca</option>
+                <option value="Collage / Arte Multimedia">Collage / Arte Multimedia</option>
+                <option value="Web / Front-End">Web / Front-End</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="contact-email">CORREO O REDES</label>
+            <input type="text" id="contact-email" name="contact" placeholder="tu@correo.com o @usuario" required />
+          </div>
+
+          <div class="field-group">
+            <label for="contact-message">TU IDEA / BRIEF</label>
+            <textarea id="contact-message" name="message" rows="3" placeholder="Cuéntame qué estás armando, fechas o referencia estética..." required></textarea>
+          </div>
+
+          <div class="classified-actions">
+            <button type="submit" class="classified-submit">ENVIAR POR WHATSAPP (+593)</button>
+            <button type="button" class="classified-copy" id="copy-brief-btn">COPIAR CLASIFICADO</button>
+          </div>
+
+          <div class="classified-status" id="contact-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
   </section>
 
-  <!-- SECCIÓN 4: FOOTER ESTILO RECORTE EDITORIAL -->
+  <!-- SECCIÓN 4: FOOTER ESTILO RECORTE EDITORIAL CON REDES E ÍCONOS -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -146,9 +219,33 @@
         <span>Diseño Multimedia · Identidad Visual · Front-End</span>
       </div>
 
+      <div class="footer-social-box" aria-label="Redes sociales y contacto directo">
+        <a href="https://www.instagram.com/yawati.02/" target="_blank" rel="noopener noreferrer" class="footer-contact-pill">
+          <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+          </svg>
+          <span>@yawati.02</span>
+        </a>
+
+        <a href="tel:0999277897" class="footer-contact-pill">
+          <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2Z"/>
+          </svg>
+          <span>0999277897</span>
+        </a>
+
+        <a href="mailto:bustamantejxsue02@gmail.com" class="footer-contact-pill">
+          <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+          </svg>
+          <span>bustamantejxsue02@gmail.com</span>
+        </a>
+      </div>
+
       <div class="footer-links">
-        <a href="tel:+593999277897">+593 999 277 897</a>
         <a href="#proyectos">Proyectos</a>
+        <a href="#mesa-collage">Canvas</a>
+        <a href="#contacto">Contacto</a>
         <a href="../../index.html" target="_blank" rel="noopener">Estudio</a>
         <a href="#top" class="back-top">↑ Subir</a>
       </div>
