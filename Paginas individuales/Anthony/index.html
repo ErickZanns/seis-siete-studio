@@ -158,3 +158,163 @@
   <script src="script.js"></script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anthony Quezada | Nessu Studio — Portafolio Multimedia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- SECCIÓN 1: HERO CON FONDO GIF Y TV CRT -->
+  <header class="hero">
+    <!-- Botón Logo Nessu -> Inicio -->
+    <a href="#top" class="btn-logo" title="Volver al inicio">
+      <img src="/images/ManualMarcaPersonalNessu-1.png" alt="Logo Nessu Studio" />
+    </a>
+
+    <!-- Botón Marcador Amarillo -> Landing del estudio -->
+    <a href="https://tu-landing-estudio.com" target="_blank" rel="noopener" class="btn-bookmark" title="Ir a Nessu Studio">
+      <img src="/images/marcador.png" alt="Ir a la landing del estudio" />
+    </a>
+
+    <!-- Televisor CRT centrado -->
+  
+  </header>
+
+  <!-- SECCIÓN 2: PERFIL, PERIÓDICO Y REPRODUCTOR CON GRADIENTES -->
+  <section class="about-section">
+    <div class="about-grid">
+
+      <!-- Columna Izquierda: Foto + Tarjeta Estudios/Experiencia -->
+      <div class="col-left">
+        <img src="/images/foto.png" alt="Anthony Quezada" class="photo-card" />
+        <img src="/images/Sin título-1.png" alt="Estudios y Experiencia Laboral de Anthony Quezada" class="cv-card" />
+      </div>
+
+      <!-- Columna Central: Periódico Reportaje Semanal -->
+      <div class="col-center">
+        <img 
+          src="/images/imagenNewspaper.png" 
+          alt="Reportaje Semanal: Tomo una idea y la vuelvo forma, una imagen, un sistema. Soy Anthony Quezada, Diseñador Multimedia." 
+          class="newspaper-img" 
+        />
+      </div>
+
+      <!-- Columna Derecha: Reproductor con gradientes + espacio para portadas -->
+      <div class="col-right">
+        <aside class="mp3-player" aria-label="Reproductor de música">
+          <div class="mp3-top-bar">
+            <span>MP3 DECK</span>
+            <span class="mp3-badge" id="mp3-counter">01 / 02</span>
+          </div>
+
+          <!-- Espacio reservado para la portada de cada pista -->
+          <div class="mp3-cover-slot">
+            <img id="mp3-cover" src="" alt="Portada de la canción" class="mp3-cover-img" />
+            <div class="mp3-cover-placeholder" id="mp3-cover-placeholder">
+              <span>PORTADA</span>
+              <small>Espacio listo</small>
+            </div>
+          </div>
+
+          <div class="mp3-meta">
+            <div class="mp3-title" id="mp3-title">Cargando pista...</div>
+            <div class="mp3-artist" id="mp3-artist">Playlist personal</div>
+          </div>
+
+          <div class="mp3-progress-wrap" id="mp3-progress-wrap" title="Adelantar o retroceder">
+            <div class="mp3-progress-bar" id="mp3-progress-bar"></div>
+          </div>
+
+          <div class="mp3-time">
+            <span id="mp3-current">0:00</span>
+            <span id="mp3-duration">0:00</span>
+          </div>
+
+          <div class="mp3-controls">
+            <button type="button" class="mp3-btn mp3-btn-side" id="mp3-prev" aria-label="Anterior">⏮</button>
+            <button type="button" class="mp3-btn mp3-btn-main" id="mp3-play">REPRODUCIR</button>
+            <button type="button" class="mp3-btn mp3-btn-side" id="mp3-next" aria-label="Siguiente">⏭</button>
+          </div>
+
+          <!-- Elemento de audio para reproducir tus pistas -->
+          <audio id="mp3-audio" preload="metadata"></audio>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: PROYECTOS -->
+  <section class="projects-section" id="proyectos">
+    <!-- Bolsa Nessu en la esquina superior izquierda -->
+    <img src="/images/Logo1_Nessu.png" alt="Etiqueta Nessu" class="bag-sticker" />
+
+    <h2 class="projects-title">PROYECTOS</h2>
+
+    <div class="projects-canvas">
+      <!-- Fila 1: Tableros de corcho -->
+      <div class="projects-row row-boards">
+        <figure class="project-item tilt-left">
+          <img src="/images/COSITAS.png" alt="Tablero Moodboard Mukoma" />
+        </figure>
+
+        <figure class="project-item tilt-right">
+          <img src="/images/COSITASMunay.png" alt="Tablero Identidad Muray" />
+        </figure>
+      </div>
+
+      <!-- Fila 2: Piezas editoriales UX/UI -->
+      <div class="projects-row row-editorial">
+        <figure class="project-item tilt-right-sm">
+          <img src="/images/QUEZADA_TRIPTICO_Mesa de trabajo 1-01.png" alt="Diseño editorial UX y UI Nessu Studio" />
+        </figure>
+
+        <figure class="project-item tilt-left-sm">
+          <img src="/images/QUEZADA_TRIPTICO_Mesa de trabajo 1-02.png" alt="Infografía ¿Qué los diferencia? UX vs UI" />
+        </figure>
+      </div>
+
+      <!-- Fila 3: Cartel Concurso -->
+      <div class="projects-row row-poster">
+         <figure class="project-item poster-item tilt-right-md">
+          <img src="/images/QuezadaCollages-3_page-0001.jpg" alt="Cartel Concurso Cortos Animación 2D y 3D" />
+        </figure>
+  
+        <figure class="project-item poster-item tilt-left-md">
+          <img src="/images/Cartel.jpeg" alt="Cartel Concurso Cortos Animación 2D y 3D" />
+        </figure>  
+      </div>
+
+            <div class="projects-row row-editorial">
+        <figure class="project-item tilt-right-sm">
+          <img src="/images/Página 2.png" alt="Diseño editorial UX y UI Nessu Studio" />
+        </figure>
+
+      </div>
+
+  </section>
+
+  <!-- SECCIÓN 4: FOOTER ESTILO RECORTE EDITORIAL -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>ANTHONY QUEZADA — NESSU STUDIO</strong>
+        <span>Diseño Multimedia · Identidad Visual · Front-End</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="tel:+593999277897">+593 999 277 897</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="https://tu-landing-estudio.com" target="_blank" rel="noopener">Estudio</a>
+        <a href="#top" class="back-top">↑ Subir</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
