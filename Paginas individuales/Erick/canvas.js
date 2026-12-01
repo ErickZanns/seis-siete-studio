@@ -1,231 +1,274 @@
 {
   // =========================================================
-  // GENERADOR DE ARTE GENERATIVO - ERICK SÁNCHEZ
-  // Propuesta: "PULSO LUMÍNICO & TRAZOS ORBITALES"
+  // CANVAS 2D: PISO DE MALLA PERSPECTIVA + SILUETA BAILANDO
   // =========================================================
-
   const canvasErick = document.getElementById("lienzo-erick");
-  const ctxErick = canvasErick.getContext("2d");
+  const ctx = canvasErick.getContext("2d");
 
-  const paletaNebulosa = [
-    "#0c0a18",
-    "#27184e",
-    "#4c3599",
-    "#3b66c4",
-    "#c43456"
+  // Variaciones cromáticas por paleta (el personaje siempre permanece negro)
+  const temasPaleta1 = [
+    { cieloTop: "#050714", cieloHorizonte: "#1e1b4b", lineaMalla: "#2dd4bf", glowMalla: "rgba(45, 212, 191, 0.75)", sol: "#ffaa4c" },
+    { cieloTop: "#070a18", cieloHorizonte: "#31102f", lineaMalla: "#ff6b4a", glowMalla: "rgba(255, 107, 74, 0.75)", sol: "#ffd166" },
+    { cieloTop: "#040b16", cieloHorizonte: "#0f2942", lineaMalla: "#38bdf8", glowMalla: "rgba(56, 189, 248, 0.75)", sol: "#2dd4bf" }
   ];
 
-  const paletaPulso = [
-    "#090d1c",
-    "#1c2c5e",
-    "#5a2e8a",
-    "#9e2a47",
-    "#6875d6"
+  const temasPaleta2 = [
+    { cieloTop: "#060412", cieloHorizonte: "#2e1065", lineaMalla: "#a855f7", glowMalla: "rgba(168, 85, 247, 0.85)", sol: "#00f3ff" },
+    { cieloTop: "#090414", cieloHorizonte: "#4c0519", lineaMalla: "#ff2a85", glowMalla: "rgba(255, 42, 133, 0.85)", sol: "#c084fc" },
+    { cieloTop: "#040814", cieloHorizonte: "#161e4a", lineaMalla: "#00f3ff", glowMalla: "rgba(0, 243, 255, 0.85)", sol: "#ff2a85" }
   ];
 
-  let paletaActual = paletaNebulosa;
-  let nombrePaleta = "NEBULOSA ÍNDIGO";
+  let grupoActual = temasPaleta1;
+  let indiceColor = 0;
+  let tema = grupoActual[indiceColor];
 
-  function dibujarFondo(colores) {
-    const gradiente = ctxErick.createLinearGradient(0, 0, canvasErick.width, canvasErick.height);
-    gradiente.addColorStop(0, colores[0]);
-    gradiente.addColorStop(0.45, colores[1]);
-    gradiente.addColorStop(0.8, colores[2]);
-    gradiente.addColorStop(1, colores[3]);
+  // Estado de la silueta humana negra (3 poses de baile + desplazamiento izquierda -> derecha)
+  let poseActual = 0; // 0, 1, 2
+  let posX = 160;
+  const velocidadX = 1.45;
+  let desplazamientoMalla = 0;
 
-    ctxErick.fillStyle = gradiente;
-    ctxErick.fillRect(0, 0, canvasErick.width, canvasErick.height);
+  function dibujarEscenario() {
+    const w = canvasErick.width;
+    const h = canvasErick.height;
+    const horizonteY = h * 0.56;
 
-    const luzAmbiente = ctxErick.createRadialGradient(
-      canvasErick.width * 0.72,
-      canvasErick.height * 0.32,
-      15,
-      canvasErick.width * 0.72,
-      canvasErick.height * 0.32,
-      340
-    );
-    luzAmbiente.addColorStop(0, "rgba(196, 52, 86, 0.24)");
-    luzAmbiente.addColorStop(0.6, "rgba(76, 53, 153, 0.12)");
-    luzAmbiente.addColorStop(1, "rgba(12, 10, 24, 0)");
+    // 1. Cielo oscuro con degradado hacia el horizonte
+    const gradCielo = ctx.createLinearGradient(0, 0, 0, horizonteY);
+    gradCielo.addColorStop(0, tema.cieloTop);
+    gradCielo.addColorStop(1, tema.cieloHorizonte);
+    ctx.fillStyle = gradCielo;
+    ctx.fillRect(0, 0, w, horizonteY);
 
-    ctxErick.fillStyle = luzAmbiente;
-    ctxErick.fillRect(0, 0, canvasErick.width, canvasErick.height);
+    // Resplandor ambiental en el horizonte
+    const halo = ctx.createRadialGradient(w * 0.5, horizonteY, 10, w * 0.5, horizonteY, w * 0.45);
+    halo.addColorStop(0, tema.glowMalla);
+    halo.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, w, horizonteY);
+
+    // 2. Suelo base oscuro
+    ctx.fillStyle = "#04050c";
+    ctx.fillRect(0, horizonteY, w, h - horizonteY);
+
+    // 3. Piso de malla perspectiva neón (cambia de color con cada composición)
+    ctx.save();
+    ctx.strokeStyle = tema.lineaMalla;
+    ctx.shadowColor = tema.glowMalla;
+    ctx.shadowBlur = 12;
+    ctx.lineWidth = 1.8;
+
+    // Línea principal del horizonte
+    ctx.beginPath();
+    ctx.moveTo(0, horizonteY);
+    ctx.lineTo(w, horizonteY);
+    ctx.stroke();
+
+    // Líneas verticales en perspectiva desde el punto de fuga central
+    const puntoFugaX = w * 0.5;
+    const numColumnas = 18;
+    for (let i = -numColumnas; i <= numColumnas; i++) {
+      const xArriba = puntoFugaX + i * 32;
+      const xAbajo = puntoFugaX + i * 115;
+      ctx.beginPath();
+      ctx.moveTo(xArriba, horizonteY);
+      ctx.lineTo(xAbajo, h);
+      ctx.stroke();
+    }
+
+    // Líneas horizontales con perspectiva acelerada
+    const numFilas = 10;
+    for (let j = 0; j < numFilas; j++) {
+      const t = ((j + desplazamientoMalla) % numFilas) / numFilas;
+      const yFila = horizonteY + Math.pow(t, 1.85) * (h - horizonteY);
+      ctx.globalAlpha = 0.25 + t * 0.75;
+      ctx.beginPath();
+      ctx.moveTo(0, yFila);
+      ctx.lineTo(w, yFila);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
-  function dibujarLineaGlow(color) {
-    ctxErick.save();
-    const horizontal = Math.random() > 0.35;
-    let x1, y1, x2, y2;
+  // Dibuja una extremidad articulada sólida para formar una silueta humana limpia
+  function trazarExtremidad(x1, y1, x2, y2, grosor) {
+    ctx.lineWidth = grosor;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
 
-    if (horizontal) {
-      x1 = -20;
-      y1 = Math.random() * canvasErick.height;
-      x2 = canvasErick.width + 20;
-      y2 = Math.random() * canvasErick.height;
+  function dibujarSiluetaBailarin(x, yPiso, pose, tiempo) {
+    ctx.save();
+    ctx.translate(x, yPiso);
+
+    // Rebote rítmico sutil
+    const rebote = Math.abs(Math.sin(tiempo * 0.006)) * 6;
+    ctx.translate(0, -rebote);
+
+    // Sombra proyectada en el piso de malla
+    ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+    ctx.beginPath();
+    ctx.ellipse(0, rebote + 4, 42, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Silueta humana estrictamente negra (#050508) con contorno sutil para contraste
+    ctx.fillStyle = "#050508";
+    ctx.strokeStyle = "#050508";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.shadowColor = "rgba(255, 255, 255, 0.22)";
+    ctx.shadowBlur = 4;
+
+    if (pose === 0) {
+      // POSE DE BAILE 1: Groove Disco (brazo derecho arriba diagonal, pierna izquierda flexionada)
+      // Cabeza
+      ctx.beginPath();
+      ctx.arc(4, -162, 16, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Torso estilizado
+      ctx.beginPath();
+      ctx.moveTo(-16, -138);
+      ctx.lineTo(20, -142);
+      ctx.lineTo(14, -84);
+      ctx.lineTo(-14, -84);
+      ctx.closePath();
+      ctx.fill();
+
+      // Brazo derecho levantado
+      trazarExtremidad(18, -138, 44, -168, 12);
+      trazarExtremidad(44, -168, 62, -196, 10);
+
+      // Brazo izquierdo en cadera
+      trazarExtremidad(-15, -135, -36, -110, 12);
+      trazarExtremidad(-36, -110, -16, -90, 10);
+
+      // Pierna derecha apoyo
+      trazarExtremidad(8, -84, 14, -42, 15);
+      trazarExtremidad(14, -42, 18, 0, 13);
+
+      // Pierna izquierda paso de baile
+      trazarExtremidad(-8, -84, -28, -46, 15);
+      trazarExtremidad(-28, -46, -16, -4, 13);
+
+    } else if (pose === 1) {
+      // POSE DE BAILE 2: Hip-Hop Open Wave (brazos abiertos dinámicos, rodillas semiflexionadas)
+      // Cabeza
+      ctx.beginPath();
+      ctx.arc(-4, -156, 16, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Torso inclinado
+      ctx.beginPath();
+      ctx.moveTo(-22, -134);
+      ctx.lineTo(16, -134);
+      ctx.lineTo(14, -80);
+      ctx.lineTo(-16, -80);
+      ctx.closePath();
+      ctx.fill();
+
+      // Brazo izquierdo extendido en onda
+      trazarExtremidad(-20, -130, -52, -142, 12);
+      trazarExtremidad(-52, -142, -76, -124, 10);
+
+      // Brazo derecho extendido en onda
+      trazarExtremidad(15, -130, 48, -118, 12);
+      trazarExtremidad(48, -118, 72, -138, 10);
+
+      // Piernas abiertas en ritmo
+      trazarExtremidad(-10, -80, -32, -40, 15);
+      trazarExtremidad(-32, -40, -38, 0, 13);
+
+      trazarExtremidad(10, -80, 30, -40, 15);
+      trazarExtremidad(30, -40, 36, 0, 13);
+
     } else {
-      x1 = Math.random() * canvasErick.width;
-      y1 = -20;
-      x2 = Math.random() * canvasErick.width;
-      y2 = canvasErick.height + 20;
+      // POSE DE BAILE 3: Freeze / Popping Pose (inclinación estilizada y brazo cruzado)
+      // Cabeza
+      ctx.beginPath();
+      ctx.arc(14, -156, 16, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Torso inclinado hacia adelante
+      ctx.beginPath();
+      ctx.moveTo(-10, -134);
+      ctx.lineTo(26, -130);
+      ctx.lineTo(12, -80);
+      ctx.lineTo(-16, -82);
+      ctx.closePath();
+      ctx.fill();
+
+      // Brazo delantero apuntando
+      trazarExtremidad(24, -128, 56, -120, 12);
+      trazarExtremidad(56, -120, 82, -126, 10);
+
+      // Brazo trasero equilibrando
+      trazarExtremidad(-10, -132, -38, -148, 12);
+      trazarExtremidad(-38, -148, -56, -132, 10);
+
+      // Pierna trasera extendida
+      trazarExtremidad(-10, -82, -34, -42, 15);
+      trazarExtremidad(-34, -42, -46, 0, 13);
+
+      // Pierna delantera flexionada
+      trazarExtremidad(8, -80, 34, -44, 15);
+      trazarExtremidad(34, -44, 24, 0, 13);
     }
 
-    const grosor = 1.2 + Math.random() * 4.2;
+    ctx.restore();
+  }
 
-    ctxErick.strokeStyle = color;
-    ctxErick.lineWidth = grosor;
-    ctxErick.globalAlpha = 0.65;
-    ctxErick.shadowColor = color;
-    ctxErick.shadowBlur = 14 + grosor * 3;
+  function generarNuevaComposicion() {
+    // Cambiar al siguiente color dentro de la paleta activa
+    indiceColor = (indiceColor + 1) % grupoActual.length;
+    tema = grupoActual[indiceColor];
 
-    ctxErick.beginPath();
-    ctxErick.moveTo(x1, y1);
-    ctxErick.lineTo(x2, y2);
-    ctxErick.stroke();
+    // Cambiar a la siguiente pose de baile (3 poses) y avanzar/reiniciar recorrido izquierda -> derecha
+    poseActual = (poseActual + 1) % 3;
+    posX += 110;
+    if (posX > canvasErick.width - 120) {
+      posX = 120;
+    }
+  }
 
-    if (grosor > 3.2) {
-      ctxErick.strokeStyle = "rgba(255, 255, 255, 0.55)";
-      ctxErick.lineWidth = 0.9;
-      ctxErick.stroke();
+  function animarCanvas(tiempo) {
+    // Movimiento continuo suave de izquierda a derecha sobre el piso de malla
+    posX += velocidadX;
+    if (posX > canvasErick.width + 70) {
+      posX = -70;
     }
 
-    ctxErick.restore();
+    // Desplazamiento sutil de la malla perspectiva
+    desplazamientoMalla = (desplazamientoMalla + 0.025) % 10;
+
+    dibujarEscenario();
+    dibujarSiluetaBailarin(posX, canvasErick.height * 0.86, poseActual, tiempo);
+
+    requestAnimationFrame(animarCanvas);
   }
 
-  function dibujarResorte(x, y, largo, amplitud, color) {
-    ctxErick.save();
-    ctxErick.translate(x, y);
-    ctxErick.rotate((Math.random() - 0.5) * Math.PI);
-
-    ctxErick.strokeStyle = color;
-    ctxErick.lineWidth = 1.8 + Math.random() * 1.4;
-    ctxErick.globalAlpha = 0.8;
-    ctxErick.shadowColor = color;
-    ctxErick.shadowBlur = 8;
-
-    const vueltas = 4 + Math.floor(Math.random() * 4);
-    const pasos = vueltas * 24;
-
-    ctxErick.beginPath();
-    for (let i = 0; i <= pasos; i++) {
-      const t = i / pasos;
-      const angulo = t * vueltas * Math.PI * 2;
-      const px = t * largo + Math.cos(angulo) * (amplitud * 0.42);
-      const py = Math.sin(angulo) * amplitud;
-
-      if (i === 0) {
-        ctxErick.moveTo(px, py);
-      } else {
-        ctxErick.lineTo(px, py);
-      }
-    }
-
-    ctxErick.stroke();
-    ctxErick.restore();
-  }
-
-  function dibujarNodoOrbital(x, y, radio, color) {
-    ctxErick.save();
-    ctxErick.translate(x, y);
-    ctxErick.shadowColor = color;
-    ctxErick.shadowBlur = 14;
-
-    ctxErick.strokeStyle = color;
-    ctxErick.lineWidth = 1.5;
-    ctxErick.globalAlpha = 0.72;
-    ctxErick.beginPath();
-    ctxErick.arc(0, 0, radio, 0, Math.PI * 2);
-    ctxErick.stroke();
-
-    ctxErick.lineWidth = 2.4;
-    ctxErick.beginPath();
-    ctxErick.arc(0, 0, radio * 0.65, -0.4, 1.8);
-    ctxErick.stroke();
-
-    const rCentro = radio * 0.28;
-    ctxErick.fillStyle = "#ffffff";
-    ctxErick.globalAlpha = 0.88;
-    ctxErick.beginPath();
-    ctxErick.moveTo(0, -rCentro);
-    ctxErick.lineTo(rCentro, 0);
-    ctxErick.lineTo(0, rCentro);
-    ctxErick.lineTo(-rCentro, 0);
-    ctxErick.closePath();
-    ctxErick.fill();
-
-    ctxErick.restore();
-  }
-
-  function dibujarTipografiaCanvas(colores) {
-    ctxErick.save();
-    ctxErick.textAlign = "left";
-
-    ctxErick.strokeStyle = "rgba(255, 255, 255, 0.16)";
-    ctxErick.lineWidth = 1.2;
-    ctxErick.strokeRect(22, 22, canvasErick.width - 44, canvasErick.height - 44);
-
-    ctxErick.fillStyle = "#f8fafc";
-    ctxErick.font = "700 28px 'Segoe UI', system-ui, sans-serif";
-    ctxErick.fillText("PULSO LUMÍNICO", 40, canvasErick.height - 54);
-
-    ctxErick.fillStyle = colores[4];
-    ctxErick.font = "600 13px monospace";
-    ctxErick.fillText(
-      `ERICK SÁNCHEZ // ${nombrePaleta}`,
-      40,
-      canvasErick.height - 34
-    );
-
-    ctxErick.restore();
-  }
-
-  function generarComposicion() {
-    dibujarFondo(paletaActual);
-
-    const totalElementos = 18;
-
-    for (let i = 0; i < totalElementos; i++) {
-      const x = 75 + Math.random() * (canvasErick.width - 150);
-      const y = 65 + Math.random() * (canvasErick.height - 140);
-      const indiceColor = 2 + Math.floor(Math.random() * (paletaActual.length - 2));
-      const colorElegido = paletaActual[indiceColor];
-
-      if (i % 3 === 0) {
-        dibujarLineaGlow(colorElegido);
-      } else if (i % 3 === 1) {
-        const largo = 50 + Math.random() * 65;
-        const amplitud = 7 + Math.random() * 10;
-        dibujarResorte(x, y, largo, amplitud, colorElegido);
-      } else {
-        const radio = 16 + Math.random() * 24;
-        dibujarNodoOrbital(x, y, radio, colorElegido);
-      }
-    }
-
-    dibujarTipografiaCanvas(paletaActual);
-  }
+  document.getElementById("btn-erick-generar").addEventListener("click", generarNuevaComposicion);
 
   document.getElementById("btn-erick-paleta-1").addEventListener("click", () => {
-    paletaActual = paletaNebulosa;
-    nombrePaleta = "NEBULOSA ÍNDIGO";
-    generarComposicion();
+    grupoActual = temasPaleta1;
+    indiceColor = 0;
+    tema = grupoActual[indiceColor];
   });
 
   document.getElementById("btn-erick-paleta-2").addEventListener("click", () => {
-    paletaActual = paletaPulso;
-    nombrePaleta = "PULSO CARMESÍ";
-    generarComposicion();
-  });
-
-  document.getElementById("btn-erick-generar").addEventListener("click", () => {
-    generarComposicion();
+    grupoActual = temasPaleta2;
+    indiceColor = 0;
+    tema = grupoActual[indiceColor];
   });
 
   document.getElementById("btn-erick-png").addEventListener("click", () => {
     const enlace = document.createElement("a");
-    enlace.download = "Erick_Sanchez_ArteGenerativo.png";
+    enlace.download = "Erick_Sanchez_Canvas2D.png";
     enlace.href = canvasErick.toDataURL("image/png");
     enlace.click();
   });
 
-  generarComposicion();
+  requestAnimationFrame(animarCanvas);
 }

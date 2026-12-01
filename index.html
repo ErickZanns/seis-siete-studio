@@ -1,204 +1,147 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudio Multimedia | Erick, Emily, Scarlet y Anthony</title>
+  <title>Cocolon Studio — Wanted!!</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
 
-  <header class="hero">
-    <p class="etiqueta">Diseño Multimedia</p>
-    <h1>Creamos ideas visuales con impacto</h1>
-    <p class="subtitulo">
-      Somos cuatro diseñadores multimedia enfocados en identidad visual, animación,
-      interfaz y narrativas digitales.
-    </p>
+  <!-- SECCIÓN 1: HERO / PORTADA (1920x1080) -->
+  <header class="hero-section" id="inicio">
+    <!-- Botón superior izquierdo tipo comodín -->
+    <a href="#inicio" class="joker-btn" title="Inicio">
+      <img src="imagenes/LandingPage/logococolones.png" alt="Icono Cocolon" />
+    </a>
+
+    <!-- Marcador colgante: solo se ve el escarabajo hasta hacer hover -->
+    <nav class="bookmark-nav" aria-label="Navegación del marcador">
+      <div class="bookmark-panel">
+        <a href="#sobre-nosotros">Sobre nosotros y miembros</a>
+        <a href="#proyectos">Proyectos</a>
+      </div>
+      <div class="bookmark-beetle">
+        <img src="imagenes/LandingPage/marcador.png" alt="Escarabajo Cocolon" />
+      </div>
+    </nav>
+
+    <!-- Ilustración central Cocolon Studio Wanted -->
+    <div class="hero-art">
+      <img src="imagenes/LandingPage/fondoCocolon.png" alt="Cocolon Studio Wanted - Agenda con nosotros" />
+    </div>
   </header>
 
-  <main class="contenedor">
-
-    <!-- Sección de equipo -->
-    <section class="bloque">
-      <h2>Nuestro Equipo</h2>
-
-      <div class="tarjetas">
-        <article class="tarjeta">
-          <img class="avatar-equipo" src="imagenes/Avatares/Erick.jpg" alt="Foto o avatar de Erick Sanchez" />
-          <span class="rol">Diseño Multimedia</span>
-          <h3>Erick Sanchez</h3>
-          <p>Exploración visual, composición y piezas multimedia.</p>
-          <a class="btn-perfil" href="Paginas individuales/Erick/index.html">Conocer sus proyectos</a>
-        </article>
-
-        <article class="tarjeta">
-          <img class="avatar-equipo" src="imagenes/Avatares/" alt="Foto o avatar de Emily Naula" />
-          <span class="rol">Diseño Multimedia</span>
-          <h3>Emily Naula</h3>
-          <p>Estética digital, color y experiencias visuales claras.</p>
-          <a class="btn-perfil" href="Paginas individuales/Mimi/mimi.html">Conocer sus proyectos</a>
-        </article>
-
-        <article class="tarjeta">
-          <img class="avatar-equipo" src="imagenes/Avatares/Scarlet.jpeg" alt="Foto o avatar de Scarlet Garcia" />
-          <span class="rol">Diseño Multimedia</span>
-          <h3>Scarlet Garcia</h3>
-          <p>Narrativa gráfica, detalle visual y diseño creativo.</p>
-          <a class="btn-perfil" href="Paginas individuales/Scarlet/index.html">Conocer sus proyectos</a>
-        </article>
-
-        <article class="tarjeta">
-          <img class="avatar-equipo" src="/imagenes/Anthony Trabajos/images/foto.png" alt="Foto o avatar de Anthony Quezada" />
-          <span class="rol">Diseño Multimedia</span>
-          <h3>Anthony Quezada</h3>
-          <p>Interactividad, ritmo visual y proyectos digitales.</p>
-          <a class="btn-perfil" href="Paginas individuales/Anthony/index.html">Conocer sus proyectos</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- Sección de trabajos -->
-    <section class="bloque">
-      <h2>Nuestros Trabajos</h2>
-      <p class="descripcion-seccion">
-        Aquí reunimos nuestras piezas principales en imagen y las páginas de nuestros proyectos en PDF convertidas a
-        fotos.
+  <!-- SECCIÓN 2: SOBRE NOSOTROS + CARTAS DE MIEMBROS (1920x1080) -->
+  <section class="about-section" id="sobre-nosotros">
+    <div class="about-left">
+      <h2>SOBRE NOSOTROS</h2>
+      <p>
+        Somos un equipo de diseñadores, muy dedicados al arte. Hacemos de tus ideas
+        proyectos tangibles, digitales; cada miembro se dedica a entregar un trabajo
+        impecable dando todo a nuestros clientes.
       </p>
-
-      <div class="galeria-trabajos">
-        <article class="trabajo-card">
-          <img src="imagenes/Anthony Trabajos/cosa1.jpeg" alt="Poster sobre concurso de Diseño Multimedia" />
-          <div class="trabajo-info">
-            <h3>Poster sobre concurso de Diseño Multimedia</h3>
-          </div>
-        </article>
-
-        <article class="trabajo-card">
-          <img src="imagenes/Anthony Trabajos/cosa2.jpeg"
-            alt="Cartel Publicitario para cafetería Las delicias de Mamai" />
-          <div class="trabajo-info">
-            <h3>Cartel Publicitario para cafetería Las delicias de Mamai</h3>
-          </div>
-        </article>
-      </div>
-
-      <div class="bloque-pdf">
-        <h3>Biografía de Chantry Art</h3>
-        <p class="descripcion-pdf">
-          PDF interactivo sobre la vida de Art Chantry y sus obras.
-        </p>
-
-        <div class="galeria-pdf">
-          <figure class="hoja-pdf">
-            <img src="imagenes/Scarlet Trabajos/portafolio1.jpg" alt="Página 1 del PDF Chantry Art" />
-            <figcaption>Página 1</figcaption>
-          </figure>
-
-          <figure class="hoja-pdf">
-            <img src="imagenes/Scarlet Trabajos/portafolio2.jpg" alt="Página 2 del PDF Chantry Art" />
-            <figcaption>Página 2</figcaption>
-          </figure>
-
-          <figure class="hoja-pdf">
-            <img src="imagenes/Scarlet Trabajos/portafolio3.jpg" alt="Página 3 del PDF Chantry Art" />
-            <figcaption>Página 3</figcaption>
-          </figure>
-
-          <figure class="hoja-pdf">
-            <img src="imagenes/Scarlet Trabajos/portafolio4.jpg" alt="Página 4 del PDF Chantry Art" />
-            <figcaption>Página 4</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="bloque-pdf">
-        <h3>Diseño de Menú</h3>
-        <p class="descripcion-pdf">
-          Diseño editorial y visual de menú de marca.
-        </p>
-
-        <div class="galeria-pdf">
-          <figure class="hoja-pdf">
-            <img src="imagenes/Erick Trabajos/Menu1.jpg" alt="Página 1 del menú" />
-            <figcaption>Página 1</figcaption>
-          </figure>
-
-          <figure class="hoja-pdf">
-            <img src="imagenes/Erick Trabajos/Menu2.jpg" alt="Página 2 del menú" />
-            <figcaption>Página 2</figcaption>
-          </figure>
-
-          <figure class="hoja-pdf">
-            <img src="imagenes/Erick Trabajos/Menu3.jpg" alt="Página 3 del menú" />
-            <figcaption>Página 3</figcaption>
-          </figure>
-
-          <figure class="hoja-pdf">
-            <img src="imagenes/Erick Trabajos/Menu4.jpg" alt="Página 4 del menú" />
-            <figcaption>Página 4</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-container">
-      <section class="footer-section personal-data">
-        <h3>Contacto</h3>
-        <p><strong>Paginas individuales:</strong> Erick Sanchez - Emily Naula - Scarlet Garcia - Anthony Quezada</p>
-        <p><strong>Dirección:</strong> Av. Remigio Crespo 12-45, Cuenca</p>
-        <p><strong>Teléfono:</strong> +593 99 123 4567</p>
-      </section>
-
-      <section class="footer-section">
-        <h3>Redes sociales</h3>
-        <div class="social-icons" aria-label="Redes sociales">
-          <span class="social-icon-item" title="Facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.4H7.5v3.2h2.7V22h3.3z" />
-            </svg>
-          </span>
-          <span class="social-icon-item" title="Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zm5.2-3.3a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z" />
-            </svg>
-          </span>
-          <span class="social-icon-item" title="X">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.6l7.3-8.4L2 2h6.5l4.4 5.8L18.2 2zm-1.1 18.1h1.7L7.6 3.8H5.8l11.3 16.3z" />
-            </svg>
-          </span>
-          <span class="social-icon-item" title="LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M6.9 8.5H3.6V19h3.3V8.5zM5.2 3.8a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13c0-2.8-1.5-4.7-4.2-4.7-1.9 0-2.9 1-3.3 1.8V8.5H9.6V19h3.3v-5.5c0-1.4.3-2.8 2-2.8s1.8 1.6 1.8 2.9V19h3.7v-6z" />
-            </svg>
-          </span>
-        </div>
-      </section>
-
-      <section class="footer-section">
-        <h3>Comentarios</h3>
-        <div class="comment-shell" aria-hidden="true">
-          <div class="comment-box-mock">Escribe un comentario...</div>
-          <div class="comment-btn-mock">Enviar</div>
-        </div>
-      </section>
+      <p>
+        Realmente buscamos rendir y satisfacer lo que tu proyecto necesite; contamos
+        con muchas habilidades dentro del diseño, sea como branding, diseños de pósters,
+        diseño de editorial.
+      </p>
+      <p>
+        Somos un equipo unido y confiable, que prioriza la calidad antes que una entrega
+        de un producto sin alma el cual no genera ningún sentimiento.
+      </p>
     </div>
 
-    <div class="footer-bottom">
-      &copy; 2026 Erick Sanchez, Emily Naula, Scarlet Garcia y Anthony Quezada
+    <div class="about-right">
+      <div class="members-grid">
+        <a href="Paginas individuales/Scarlet/index.html" class="member-card">
+          <div class="member-frame">
+            <img src="imagenes/LandingPage/danicarta.png" alt="Scarlet García" />
+          </div>
+          <span class="member-name">SCARLET GARCÍA</span>
+        </a>
+
+        <a href="Paginas individuales/Anthony/index.html" class="member-card">
+          <div class="member-frame">
+            <img src="imagenes/LandingPage/Antocarta.png" alt="Anthony Quezada" />
+          </div>
+          
+          <span class="member-name">ANTHONY QUEZADA</span>
+        </a>
+
+        <a href="Paginas individuales/Mimi/mimi.html" class="member-card">
+          <div class="member-frame">
+            <img src="imagenes/LandingPage/mimicarta.png" alt="Emily Naula" />
+          </div>
+          <span class="member-name">EMILY NAULA</span>
+        </a>
+
+        <a href="Paginas individuales/Erick/index.html" class="member-card">
+          <div class="member-frame">
+            <img src="imagenes/LandingPage/washacarta.png" alt="Erick Sanchez" />
+          </div>
+          <span class="member-name">ERICK SANCHEZ</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: NUESTROS PROYECTOS CON MARCO ROTATIVO (1920x1080) -->
+  <section class="projects-section" id="proyectos">
+    <h2 class="projects-title">NUESTROS PROYECTOS</h2>
+
+    <div class="showcase-stage">
+      <!-- Vista previa de la imagen que va rotando -->
+      <div class="project-rotator-box">
+        <img id="proyecto-rotativo" src="imagenes/LandingPage/Cartel.jpg" alt="Vista previa de proyecto" />
+      </div>
+
+      <!-- Marco sin fondo encima como calado / ventana -->
+      <img src="imagenes/LandingPage/Untitled-4.png" alt="Marco de proyectos" class="project-overlay-frame" />
+    </div>
+    
+  </section>
+
+  <!-- SECCIÓN 4: FOOTER NEGRO -->
+  <footer class="site-footer" id="contacto">
+    <div class="footer-top-info">
+      <p><strong>COCOLON STUDIO</strong> · Teléfono: <a href="tel:0999277897">0999277897</a> · Correo: <a href="mailto:bustamantejxsue02@gmail.com">bustamantejxsue02@gmail.com</a></p>
+    </div>
+
+    <div class="footer-ig-list">
+      <!-- Instagram 1: Anthony -->
+      <a href="https://www.instagram.com/yawati.02/" target="_blank" rel="noopener noreferrer" class="ig-item">
+        <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+        </svg>
+        <span>Anthony: @yawati.02</span>
+      </a>
+
+      <!-- Instagram 2: Scarlet (cambia el @usuario cuando gustes) -->
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ig-item">
+        <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+        </svg>
+        <span>Scarlet: @scarlet_ig</span>
+      </a>
+
+      <!-- Instagram 3: Emily (cambia el @usuario cuando gustes) -->
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ig-item">
+        <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+        </svg>
+        <span>Emily: @emily_ig</span>
+      </a>
+
+      <!-- Instagram 4: Erick (cambia el @usuario cuando gustes) -->
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ig-item">
+        <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+        </svg>
+        <span>Erick: @erick_ig</span>
+      </a>
     </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
-
 </html>
