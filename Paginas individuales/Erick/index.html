@@ -4,220 +4,296 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Erick Sanchez | Portafolio Futurista 3D &amp; Vector</title>
+  <title>Erick Sanchez | Portafolio Multimedia 3D &amp; Motion</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <!-- Fondo interactivo de círculos (visible en toda la página excepto encima del banner) -->
   <canvas id="fondo-puntos"></canvas>
 
-  <header class="hero animar-entrada">
-    <span class="badge-cyber">SISTEMA // PORTAFOLIO MULTIMEDIA v2.6</span>
-    <h1 class="titulo-neon" data-texto="ERICK SANCHEZ">ERICK SANCHEZ</h1>
-    <p class="subtitulo">
-      Modelado 3D en Blender · Ilustración Vectorial · Composición Digital y Narrativas Futuristas
-    </p>
-    <a class="btn-cyber" href="../../imagenesindex.html">◄ VOLVER AL EQUIPO</a>
+  <!-- BANNER RECTANGULAR SUPERIOR -->
+  <header class="hero-banner" id="inicio">
+    <img class="banner-img" src="../../imagenes/Erick Trabajos/Img Indivudual/Banner.jpg"
+      alt="Banner artístico de Erick Sanchez" />
+    <div class="banner-overlay"></div>
+
+    <a class="btn-volver-top" href="../../imagenesindex.html">◄ VOLVER AL EQUIPO</a>
+
+    <div class="banner-contenido">
+      <span class="badge-banner">SISTEMA // PORTAFOLIO MULTIMEDIA v2.6</span>
+      <h1 class="titulo-banner">ERICK SANCHEZ</h1>
+      <p class="subtitulo">
+        Modelado 3D en Blender · Ilustración Vectorial · Composición Digital y Narrativas Futuristas
+      </p>
+    </div>
   </header>
 
-  <main class="contenedor">
+  <!-- MENÚ DE NAVEGACIÓN FLOTANTE -->
+  <nav class="nav-flotante" aria-label="Navegación principal">
+    <a href="#quien-soy" class="nav-link activo">Quién soy</a>
+    <a href="#video-starlight" class="nav-link">Starlight</a>
+    <a href="#trabajos" class="nav-link">Trabajos</a>
+    <a href="#arte-generativo" class="nav-link">Canvas 2D</a>
+    <a href="#audio-lab" class="nav-link">Audio</a>
+    <a href="#contacto" class="nav-link">Contacto</a>
+  </nav>
 
-    <!-- A. IDENTIDAD CREATIVA (TAMAÑO NORMAL) -->
-    <section class="panel-futurista animar-entrada">
-      <div class="encabezado-seccion">
-        <span class="codigo-sec">[01]</span>
-        <h2>Identidad Creativa</h2>
-      </div>
+  <main class="contenedor-libre">
 
-      <div class="perfil-grid">
-        <figure class="marco-holo">
+    <!-- 01. QUIÉN SOY (TEXTO FLOTANTE) -->
+    <section id="quien-soy" class="seccion-flotante animar-entrada">
+      <div class="quien-soy-grid">
+        <div class="perfil-avatar-wrap">
           <img src="../../imagenes/Erick Trabajos/Img Indivudual/perfil.jpg"
-            alt="Avatar o fotografía creativa de Erick Sanchez" />
-          <figcaption>ID: ERICK SANCHEZ // DISEÑO MULTIMEDIA</figcaption>
-        </figure>
+            alt="Fotografía de perfil de Erick Sanchez" />
+        </div>
 
-        <div class="perfil-info">
-          <h3>Exploración visual entre el 3D y el diseño vectorial</h3>
+        <div class="quien-soy-texto">
+          <span class="etiqueta-sec">[01] // IDENTIDAD Y ESTILO</span>
+          <h2>Quién soy</h2>
           <p>
-            Soy <strong>Erick Sanchez</strong>, estudiante de Diseño Multimedia. Mi propuesta creativa fusiona la
-            profundidad y el realismo de los entornos tridimensionales con la precisión geométrica del diseño vectorial.
+            Soy <strong>Erick Sánchez</strong>, diseñador multimedia enfocado en crear propuestas visuales con
+            <strong>estilos futuristas</strong>, desde animaciones promocionales para productos hasta piezas
+            digitales de alto impacto, especializándome en <strong>modelado y animación 3D</strong>.
           </p>
           <p>
-            Me interesa desarrollar escenas 3D con iluminación atmosférica, modelado de objetos y personajes, piezas
-            vectoriales de alto impacto visual y contenido audiovisual dinámico para medios digitales.
+            El diseño de este portafolio parte de una atmósfera cálida crepuscular inspirada en el horizonte del
+            banner y evoluciona progresivamente hacia tonos neón cibernéticos, integrando tipografía flotante y
+            exploración interactiva en tiempo real.
           </p>
-          <div class="tags-habilidades">
-            <span>Blender 3D</span>
-            <span>Adobe Illustrator</span>
-            <span>Composición Digital</span>
-            <span>Diseño UI/UX</span>
+
+          <div class="bloque-apps">
+            <h3 class="titulo-apps">Aplicaciones usadas</h3>
+            <div class="tags-habilidades">
+              <span>Blender</span>
+              <span>Adobe Photoshop</span>
+              <span>Adobe Animate</span>
+              <span>Adobe After Effects</span>
+              <span>Adobe Illustrator</span>
+              <span>Adobe Premiere Pro</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-  </main>
-
-  <!-- B. MIS TRABAJOS CREATIVOS (CARRUSEL DE CARTAS GRANDE) -->
-  <section class="panel-futurista panel-carrusel-grande animar-entrada">
-    <div class="encabezado-seccion">
-      <span class="codigo-sec">[02]</span>
-      <h2>Mis Trabajos Creativos</h2>
-    </div>
-    <p class="intro-sec">
-      Desliza o usa los controles para explorar mis <strong>3 renders en Blender</strong> y mis <strong>3 propuestas en
-        Adobe Illustrator</strong>.
-    </p>
-
-    <div class="carrusel-wrapper">
-      <button type="button" class="btn-carrusel prev" id="btn-prev" aria-label="Proyecto anterior">◄</button>
-
-      <div class="carrusel-pista" id="carrusel-pista">
-        <!-- CARTA 1: BLENDER -->
-        <article class="card-carrusel activa">
-          <span class="tag-categoria tag-3d">MÓDULO 3D // BLENDER</span>
-          <figure class="marco-holo">
-            <img src="../../imagenes/Erick Trabajos/Img Indivudual/Blender1.jpg"
-              alt="Render 3D en Blender - Escena atmosférica" />
-            <figcaption>Render 01 // Iluminación volumétrica y materiales PBR en Cycles</figcaption>
-          </figure>
-          <div class="card-detalles">
-            <h4>1. Escena 3D Atmosférica</h4>
-            <p><strong>Descripción:</strong> Modelado tridimensional enfocado en el estudio de luces volumétricas,
-              reflejos y texturizado realista.</p>
-            <p class="herramienta"><strong>Herramienta:</strong> Blender (Motor Cycles)</p>
-          </div>
-        </article>
-
-        <!-- CARTA 2: BLENDER -->
-        <article class="card-carrusel">
-          <span class="tag-categoria tag-3d">MÓDULO 3D // BLENDER</span>
-          <figure class="marco-holo">
-            <img src="../../imagenes/Erick Trabajos/Img Indivudual/Blender2.jpg"
-              alt="Render 3D en Blender - Objeto conceptual" />
-            <figcaption>Render 02 // Modelado poligonal y shaders personalizados</figcaption>
-          </figure>
-          <div class="card-detalles">
-            <h4>2. Objeto Conceptual 3D</h4>
-            <p><strong>Descripción:</strong> Construcción de geometría detallada con enfoque en composición de cámara y
-              contraste cromático.</p>
-            <p class="herramienta"><strong>Herramienta:</strong> Blender 3D</p>
-          </div>
-        </article>
-
-        <!-- CARTA 3: BLENDER -->
-        <article class="card-carrusel">
-          <span class="tag-categoria tag-3d">MÓDULO 3D // BLENDER</span>
-          <figure class="marco-holo">
-            <img src="../../imagenes/Erick Trabajos/Img Indivudual/Blender3.jpg"
-              alt="Render 3D en Blender - Entorno digital estilizado" />
-            <figcaption>Render 03 // Postprocesado e iluminación neón</figcaption>
-          </figure>
-          <div class="card-detalles">
-            <h4>3. Entorno Digital Estilizado</h4>
-            <p><strong>Descripción:</strong> Desarrollo de un escenario conceptual explorando profundidad de campo,
-              emisores de luz y atmósfera digital.</p>
-            <p class="herramienta"><strong>Herramienta:</strong> Blender (Eevee / Cycles)</p>
-          </div>
-        </article>
-
-        <!-- CARTA 4: ILLUSTRATOR -->
-        <article class="card-carrusel">
-          <span class="tag-categoria tag-vector">MÓDULO VECTORIAL // ILLUSTRATOR</span>
-          <figure class="marco-holo">
-            <img src="../../imagenes/Erick Trabajos/Img Indivudual/Illustrator1.jpg"
-              alt="Ilustración vectorial creada en Adobe Illustrator" />
-            <figcaption>Vector 01 // Composición geométrica y color</figcaption>
-          </figure>
-          <div class="card-detalles">
-            <h4>4. Ilustración Vectorial Estilizada</h4>
-            <p><strong>Descripción:</strong> Diseño basado en trazos limpios, manejo de capas, degradados y contraste
-              visual de alto impacto.</p>
-            <p class="herramienta"><strong>Herramienta:</strong> Adobe Illustrator</p>
-          </div>
-        </article>
-
-        <!-- CARTA 5: ILLUSTRATOR -->
-        <article class="card-carrusel">
-          <span class="tag-categoria tag-vector">MÓDULO VECTORIAL // ILLUSTRATOR</span>
-          <figure class="marco-holo">
-            <img src="../../imagenes/Erick Trabajos/Img Indivudual/Illustrator2.jpg"
-              alt="Diseño de identidad o cartel en Adobe Illustrator" />
-            <figcaption>Vector 02 // Identidad gráfica y tipografía</figcaption>
-          </figure>
-          <div class="card-detalles">
-            <h4>5. Identidad Visual y Branding</h4>
-            <p><strong>Descripción:</strong> Creación de logotipo, retícula constructiva y sistema gráfico adaptable
-              para medios digitales.</p>
-            <p class="herramienta"><strong>Herramienta:</strong> Adobe Illustrator</p>
-          </div>
-        </article>
-
-        <!-- CARTA 6: ILLUSTRATOR -->
-        <article class="card-carrusel">
-          <span class="tag-categoria tag-vector">MÓDULO VECTORIAL // ILLUSTRATOR</span>
-          <figure class="marco-holo">
-            <img src="../../imagenes/Erick Trabajos/Img Indivudual/Illustrator3.jpg"
-              alt="Afiche conceptual en Adobe Illustrator" />
-            <figcaption>Vector 03 // Afiche gráfico y síntesis visual</figcaption>
-          </figure>
-          <div class="card-detalles">
-            <h4>6. Afiche Gráfico Experimental</h4>
-            <p><strong>Descripción:</strong> Pieza editorial que combina formas abstractas, jerarquía tipográfica y
-              estética contemporánea.</p>
-            <p class="herramienta"><strong>Herramienta:</strong> Adobe Illustrator</p>
-          </div>
-        </article>
-      </div>
-
-      <button type="button" class="btn-carrusel next" id="btn-next" aria-label="Siguiente proyecto">►</button>
-    </div>
-
-    <!-- Indicadores inferiores del carrusel -->
-    <div class="carrusel-indicadores" id="carrusel-indicadores"></div>
-  </section>
-
-  <main class="contenedor">
-
-    <!-- C. EXPERIENCIA MULTIMEDIA -->
-    <section class="panel-futurista animar-entrada">
-      <div class="encabezado-seccion">
-        <span class="codigo-sec">[03]</span>
-        <h2>Experiencia Multimedia</h2>
-      </div>
-      <p class="intro-sec">
-        El sonido electrónico y el movimiento potencian mis proyectos visuales: la pista de audio ambienta la atmósfera
-        futurista de mis escenas 3D, mientras que el video demuestra el dinamismo y ritmo aplicado a mis piezas
-        digitales.
+    <!-- 02. VIDEO PROMOCIONAL STARLIGHT (ESTILO HERO SHOWCASE) -->
+    <section id="video-starlight" class="seccion-flotante seccion-centrada animar-entrada">
+      <span class="etiqueta-sec">[02] // MOTION GRAPHICS</span>
+      <h2 class="titulo-display-futurista">Animación promocional de mi marca Starlight</h2>
+      <p class="descripcion-centrada">
+        Pieza audiovisual realizada íntegramente en <strong>Adobe After Effects</strong>, combinando gráficos en
+        movimiento, destellos lumínicos y ritmo dinámico para presentación de producto.
       </p>
 
-      <div class="grid-media">
-        <div class="modulo-media">
-          <h3>Frecuencia Sonora // Audio</h3>
-          <p>Pista ambiental electrónica vinculada a la estética de mis renders.</p>
-          <audio controls>
-            <source src="../../imagenes/Erick Trabajos/Videos - Audio/ambiente.mp3" type="audio/mpeg" />
-            Tu navegador no soporta el elemento de audio HTML5.
-          </audio>
-          <!-- Espectro de barras reactivo -->
-          <canvas id="espectro-audio"></canvas>
-        </div>
-
-        <div class="modulo-media">
-          <h3>Secuencia Visual // Video</h3>
-          <p>Muestra audiovisual de animación, movimiento y edición digital.</p>
-          <video controls>
-            <source src="../../imagenes/Erick Trabajos/Videos - Audio/presentacion.mp4" type="video/mp4" />
-            Tu navegador no soporta el elemento de video HTML5.
-          </video>
-        </div>
+      <div class="marco-video-playground">
+        <video controls preload="metadata">
+          <source src="../../imagenes/Erick Trabajos/Videos - Audio/presentacion.mp4" type="video/mp4" />
+          Tu navegador no soporta el elemento de video HTML5.
+        </video>
       </div>
     </section>
 
-    <!-- D. FORMULARIO DE CONTACTO DEMOSTRATIVO -->
-    <section class="panel-futurista animar-entrada">
-      <div class="encabezado-seccion">
-        <span class="codigo-sec">[04]</span>
+    <!-- 03. MIS TRABAJOS CREATIVOS (FLOTANTE + VISTA AMPLIADA AL HACER CLIC) -->
+    <section id="trabajos" class="seccion-flotante animar-entrada">
+      <div class="encabezado-libre">
+        <span class="etiqueta-sec">[03] // GALERÍA DE PROYECTOS</span>
+        <h2>Mis Trabajos Creativos</h2>
+        <p class="descripcion-centrada">
+          Haz clic sobre cualquier tarjeta para abrir la pieza completa en grande junto con su ficha técnica.
+        </p>
+      </div>
+
+      <div class="carrusel-wrapper">
+        <button type="button" class="btn-carrusel prev" id="btn-prev" aria-label="Proyecto anterior">◄</button>
+
+        <div class="carrusel-pista" id="carrusel-pista">
+          <!-- TRABAJO 1: BLENDER COCINA -->
+          <article class="card-trabajo activa"
+            data-img="../../imagenes/Erick Trabajos/Img Indivudual/Blender1.jpg"
+            data-tag="BLENDER 3D · CORTOMETRAJE"
+            data-titulo="1. Escena de Cocina — Corto de Animación"
+            data-desc="Escena tridimensional de una mujer cocinando, modelada, texturizada e iluminada en Blender como parte de un cortometraje de animación.">
+            <span class="tag-categoria tag-calido">BLENDER 3D // ANIMACIÓN</span>
+            <div class="thumb-wrap ratio-landscape">
+              <img src="../../imagenes/Erick Trabajos/Img Indivudual/Blender1.jpg"
+                alt="Escena 3D de cocina con mujer cocinando en Blender" />
+            </div>
+            <div class="card-detalles">
+              <h4>1. Escena de Cocina — Corto de Animación</h4>
+              <p>Escena de una mujer cocinando realizada en Blender para un cortometraje animado.</p>
+              <span class="herramienta">Herramienta: Blender 3D</span>
+            </div>
+          </article>
+
+          <!-- TRABAJO 2: BLENDER BODEGÓN -->
+          <article class="card-trabajo"
+            data-img="../../imagenes/Erick Trabajos/Img Indivudual/Blender2.jpg"
+            data-tag="BLENDER 3D · RENDER ESTUDIO"
+            data-titulo="2. Bodegón de Frutas 3D"
+            data-desc="Render tridimensional de un bodegón de frutas desarrollado como práctica académica, enfocado en shaders orgánicos, iluminación natural y composición.">
+            <span class="tag-categoria tag-calido">BLENDER 3D // RENDER</span>
+            <div class="thumb-wrap ratio-landscape">
+              <img src="../../imagenes/Erick Trabajos/Img Indivudual/Blender2.jpg"
+                alt="Render 3D de bodegón de frutas en Blender" />
+            </div>
+            <div class="card-detalles">
+              <h4>2. Bodegón de Frutas 3D</h4>
+              <p>Render de estudio de frutas e iluminación realista realizado en Blender para una tarea.</p>
+              <span class="herramienta">Herramienta: Blender 3D</span>
+            </div>
+          </article>
+
+          <!-- TRABAJO 3: BLENDER PARQUE -->
+          <article class="card-trabajo"
+            data-img="../../imagenes/Erick Trabajos/Img Indivudual/Blender3.jpg"
+            data-tag="BLENDER 3D · ESCENARIO"
+            data-titulo="3. Escenario Exterior del Parque"
+            data-desc="Modelado y ambientación de un parque desarrollado en Blender como escenario narrativo para la misma animación de la chica en la cocina.">
+            <span class="tag-categoria tag-calido">BLENDER 3D // ESCENARIO</span>
+            <div class="thumb-wrap ratio-landscape">
+              <img src="../../imagenes/Erick Trabajos/Img Indivudual/Blender3.jpg"
+                alt="Render 3D de escenario de parque en Blender" />
+            </div>
+            <div class="card-detalles">
+              <h4>3. Escenario Exterior del Parque</h4>
+              <p>Escenario creado en Blender para complementar la animación de la chica en la cocina.</p>
+              <span class="herramienta">Herramienta: Blender 3D</span>
+            </div>
+          </article>
+
+          <!-- TRABAJO 4: ILLUSTRATOR UI PACK CYBORG (RECORTE SUPERIOR A4) -->
+          <article class="card-trabajo"
+            data-img="../../imagenes/Erick Trabajos/Img Indivudual/Illustrator1.jpg"
+            data-tag="ILLUSTRATOR · UI PACK A4"
+            data-titulo="4. Ilustración Vectorial Estilizada (UI Pack Cyborg)"
+            data-desc="Sistema de interfaz UI Pack con temática cyborg y estética futurista, maquetado en formato A4 con trazos limpios, tipografía tecnológica y contraste neón.">
+            <span class="tag-categoria tag-neon">ILLUSTRATOR // UI PACK A4</span>
+            <div class="thumb-wrap ratio-a4-top">
+              <img src="../../imagenes/Erick Trabajos/Img Indivudual/Illustrator1.jpg"
+                alt="UI Pack futurista cyborg en formato A4" />
+            </div>
+            <div class="card-detalles">
+              <h4>4. Ilustración Vectorial Estilizada</h4>
+              <p>UI Pack con temática cyborg/futurista diseñado en formato A4 con trazos vectoriales.</p>
+              <span class="herramienta">Herramienta: Adobe Illustrator</span>
+            </div>
+          </article>
+
+          <!-- TRABAJO 5: ILLUSTRATOR TRÍPTICO VERTICAL -->
+          <article class="card-trabajo"
+            data-img="../../imagenes/Erick Trabajos/Img Indivudual/Illustrator2.jpg"
+            data-tag="ILLUSTRATOR · EDITORIAL"
+            data-titulo="5. Tríptico Ilustrado Vertical"
+            data-desc="Pieza gráfica en disposición vertical elaborada en Adobe Illustrator, integrando ilustración vectorial, jerarquía editorial y equilibrio cromático.">
+            <span class="tag-categoria tag-neon">ILLUSTRATOR // TRÍPTICO VERTICAL</span>
+            <div class="thumb-wrap ratio-vertical">
+              <img src="../../imagenes/Erick Trabajos/Img Indivudual/Illustrator2.jpg"
+                alt="Tríptico vertical diseñado en Adobe Illustrator" />
+            </div>
+            <div class="card-detalles">
+              <h4>5. Tríptico Ilustrado Vertical</h4>
+              <p>Diseño editorial en formato vertical desarrollado íntegramente en Adobe Illustrator.</p>
+              <span class="herramienta">Herramienta: Adobe Illustrator</span>
+            </div>
+          </article>
+
+          <!-- TRABAJO 6: PHOTOSHOP VINOS (RECORTE SUPERIOR A4) -->
+          <article class="card-trabajo"
+            data-img="../../imagenes/Erick Trabajos/Img Indivudual/Illustrator3.jpg"
+            data-tag="PHOTOSHOP · COMPOSICIÓN A4"
+            data-titulo="6. Afiche Editorial de Vinos (Formato A4)"
+            data-desc="Composición publicitaria elaborada a partir de fotografía propia del vino, integrada en un lienzo A4 con retoque fotográfico y maquetación tipográfica en Photoshop.">
+            <span class="tag-categoria tag-neon">PHOTOSHOP // AFICHE A4</span>
+            <div class="thumb-wrap ratio-a4-top">
+              <img src="../../imagenes/Erick Trabajos/Img Indivudual/Illustrator3.jpg"
+                alt="Composición publicitaria de vinos en formato A4 en Photoshop" />
+            </div>
+            <div class="card-detalles">
+              <h4>6. Afiche Editorial de Vinos</h4>
+              <p>Fotografía propia de vino integrada y maquetada en formato A4 con texto en Photoshop.</p>
+              <span class="herramienta">Herramienta: Adobe Photoshop</span>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" class="btn-carrusel next" id="btn-next" aria-label="Siguiente proyecto">►</button>
+      </div>
+
+      <div class="carrusel-indicadores" id="carrusel-indicadores"></div>
+    </section>
+
+    <!-- 04. LABORATORIO CANVAS 2D (LIENZO GRANDE ARRIBA + BOTONES ABAJO) -->
+    <section id="arte-generativo" class="seccion-flotante seccion-centrada animar-entrada">
+      <span class="etiqueta-sec">[04] // CREATIVE CODE CANVAS 2D</span>
+      <h2>Laboratorio Visual: Horizonte &amp; Silueta</h2>
+      <p class="descripcion-centrada">
+        Escenario interactivo sobre piso de malla perspectiva: cada nueva composición transforma la atmósfera cromática
+        del entorno y cambia la pose de baile de la silueta mientras recorre la pista de izquierda a derecha.
+      </p>
+
+      <div class="marco-lienzo-grande">
+        <canvas id="lienzo-erick" width="960" height="480">
+          Tu navegador no soporta la etiqueta Canvas.
+        </canvas>
+      </div>
+
+      <div class="barra-controles-canvas">
+        <button type="button" id="btn-erick-generar" class="btn-canvas-pill btn-primario-neon">
+          Generar nueva composición ↻
+        </button>
+        <button type="button" id="btn-erick-paleta-1" class="btn-canvas-pill btn-paleta-1">
+          Paleta 1: Horizonte Aurora
+        </button>
+        <button type="button" id="btn-erick-paleta-2" class="btn-canvas-pill btn-paleta-2">
+          Paleta 2: Pulso Neón
+        </button>
+        <button type="button" id="btn-erick-png" class="btn-canvas-pill btn-guardar">
+          Guardar PNG ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- 05. REPRODUCTOR DE AUDIO ANCHO CON ESPECTRO INVERTIDO -->
+    <section id="audio-lab" class="seccion-flotante seccion-centrada animar-entrada">
+      <span class="etiqueta-sec">[05] // FRECUENCIA SONORA</span>
+      <h2>Pista Ambiental Electrónica</h2>
+      <p class="descripcion-centrada">
+        Atmósfera sonora vinculada a la estética de mis escenas 3D y visuales generativos.
+      </p>
+
+      <div class="audio-showcase-ancho">
+        <!-- Audio nativo oculto controlado por la barra personalizada -->
+        <audio id="audio-fuente" preload="metadata">
+          <source src="../../imagenes/Erick Trabajos/Videos - Audio/ambiente.mp3" type="audio/mpeg" />
+        </audio>
+
+        <!-- Barra de reproducción ancha estilo moderno -->
+        <div class="reproductor-barra">
+          <button type="button" id="btn-audio-play" class="btn-play-pill" aria-label="Reproducir o pausar audio">
+            ▶
+          </button>
+
+          <span id="audio-tiempo" class="audio-tiempo">0:00 / 0:00</span>
+
+          <input type="range" id="audio-progreso" class="audio-slider" min="0" max="100" value="0" step="0.1"
+            aria-label="Progreso de reproducción" />
+
+          <button type="button" id="btn-audio-mute" class="btn-volumen" aria-label="Silenciar o activar sonido">
+            🔊
+          </button>
+        </div>
+
+        <!-- Espectro invertido justo debajo de la barra -->
+        <canvas id="espectro-audio"></canvas>
+      </div>
+    </section>
+
+    <!-- 06. CONTACTO FLOTANTE -->
+    <section id="contacto-form" class="seccion-flotante animar-entrada">
+      <div class="encabezado-libre">
+        <span class="etiqueta-sec">[06] // CONEXIÓN DIRECTA</span>
         <h2>Terminal de Contacto</h2>
       </div>
 
@@ -236,10 +312,9 @@
           <label for="tipo">Tipo de proyecto de interés:</label>
           <select id="tipo" name="tipo" required>
             <option value="">-- Selecciona un módulo --</option>
-            <option value="Modelado y Render 3D (Blender)">Modelado y Render 3D (Blender)</option>
-            <option value="Ilustración y Diseño Vectorial (Illustrator)">Ilustración y Diseño Vectorial (Illustrator)
-            </option>
-            <option value="Proyecto Multimedia Integral">Proyecto Multimedia Integral</option>
+            <option value="Modelado y Animación 3D (Blender)">Modelado y Animación 3D (Blender)</option>
+            <option value="Motion Graphics & Promocionales (After Effects)">Motion Graphics &amp; Promocionales (After Effects)</option>
+            <option value="Ilustración y Composición (Illustrator / Photoshop)">Ilustración y Composición (Illustrator / Photoshop)</option>
           </select>
         </div>
 
@@ -254,66 +329,57 @@
 
         <div class="campo">
           <label for="mensaje">Mensaje:</label>
-          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje de prueba..."
-            required></textarea>
+          <textarea id="mensaje" name="mensaje" rows="3" placeholder="Escribe tu mensaje de prueba..." required></textarea>
         </div>
 
-        <button type="submit" class="btn-cyber btn-full">TRANSMITIR CONSULTA DE PRUEBA</button>
+        <button type="submit" class="btn-enviar-neon">TRANSMITIR CONSULTA DE PRUEBA</button>
         <p id="estado-envio" class="consola-respuesta"></p>
       </form>
     </section>
 
-    <!-- E. NAVEGACIÓN -->
-    <section class="navegacion-final animar-entrada">
-      <a class="btn-cyber" href="../../imagenesindex.html">◄ Volver al equipo</a>
-    </section>
-
-    <!-- SECCIÓN DE ARTE GENERATIVO (TAREA 8) -->
-    <section class="seccion-canvas-erick" id="arte-generativo">
-      <div class="canvas-header-erick">
-        <span class="badge-erick">TAREA 8 · CREATIVE CODE CANVAS 2D</span>
-        <h2>Laboratorio Visual: Pulso Lumínico</h2>
-        <p>
-          Composición algorítmica inspirada en estelas de luz, curvas de animación y geometría orbital sobre degradados
-          índigo y carmesí.
-        </p>
-      </div>
-
-      <div class="canvas-layout-erick">
-        <div class="marco-lienzo-erick">
-          <canvas id="lienzo-erick" width="680" height="420">
-            Tu navegador no soporta la etiqueta Canvas.
-          </canvas>
-        </div>
-
-        <aside class="controles-erick">
-          <h3>Controles del Lienzo</h3>
-          <p class="sub-controles">Elige atmósfera cromática:</p>
-
-          <button type="button" id="btn-erick-paleta-1" class="btn-canvas-erick btn-indigo">
-            Paleta 1: Nebulosa Índigo
-          </button>
-          <button type="button" id="btn-erick-paleta-2" class="btn-canvas-erick btn-carmesi">
-            Paleta 2: Pulso Carmesí
-          </button>
-
-          <hr />
-
-          <button type="button" id="btn-erick-generar" class="btn-canvas-erick btn-generar-erick">
-            Generar nueva composición
-          </button>
-          <button type="button" id="btn-erick-png" class="btn-canvas-erick btn-descargar-erick">
-            Guardar PNG
-          </button>
-        </aside>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="pie-futurista">
-    <p>© 2026 ERICK SANCHEZ // SEIS SIETE STUDIO — DISEÑO MULTIMEDIA</p>
+  <!-- PIE DE PÁGINA MINIMALISTA CON REDES SOCIALES (CONTACTO) -->
+  <footer id="contacto" class="pie-minimalista">
+    <div class="redes-minimalistas" aria-label="Redes sociales de Erick Sanchez">
+      <div class="red-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>@ErickZannsStudio</span>
+      </div>
+
+      <div class="red-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <span>@ErickZannsStudio</span>
+      </div>
+
+      <div class="red-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        <span>@erickzanns.3d</span>
+      </div>
+
+      <div class="red-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        <span>Erick Sánchez</span>
+      </div>
+    </div>
+
+    <p class="copyright-pie">© 2026 ERICK SANCHEZ // SEIS SIETE STUDIO — DISEÑO MULTIMEDIA</p>
   </footer>
+
+  <!-- MODAL / LIGHTBOX PARA VER TRABAJOS EN GRANDE -->
+  <div id="modal-trabajo" class="modal-overlay" aria-hidden="true">
+    <div class="modal-tarjeta" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button type="button" id="modal-cerrar" class="modal-btn-cerrar" aria-label="Cerrar vista previa">✕</button>
+      <div class="modal-imagen-box">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="modal-info-box">
+        <span id="modal-tag" class="modal-pill-tag"></span>
+        <h3 id="modal-titulo"></h3>
+        <p id="modal-desc"></p>
+      </div>
+    </div>
+  </div>
 
   <script src="interaccion.js"></script>
   <script src="canvas.js"></script>
