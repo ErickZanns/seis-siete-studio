@@ -1,0 +1,345 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #111111;
+  color: #141414;
+}
+
+/* =========================================
+1. HERO / PORTADA (1920x1080)
+   ========================================= */
+.hero-section {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  background-color: #fcf7eb;
+  background-image: url("imagenes/fondo-hero.png");
+  background-size: 1920px 1080px;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.joker-btn {
+  position: absolute;
+  top: 28px;
+  left: 34px;
+  width: 84px;
+  height: 84px;
+  z-index: 20;
+  display: block;
+}
+
+.joker-btn img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+
+/* Marcador superior derecho: oculta el menú hasta hacer hover */
+.bookmark-nav {
+  position: absolute;
+  top: 0;
+  right: 170px;
+  width: 240px;
+  z-index: 25;
+}
+
+.bookmark-panel {
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding: 0 22px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease;
+}
+
+.bookmark-nav:hover .bookmark-panel {
+  max-height: 180px;
+  opacity: 1;
+  padding: 24px 22px 14px;
+}
+
+.bookmark-panel a {
+  color: #ffffff;
+  font-size: 20px;
+  text-decoration: underline;
+  line-height: 1.25;
+}
+
+.bookmark-beetle {
+  width: 240px;
+  height: 290px;
+  background-color: #0b0b0b;
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.bookmark-beetle img {
+  width: 190px;
+  height: 220px;
+  object-fit: contain;
+}
+
+.hero-art {
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-art img {
+  width: 1250px;
+  height: 920px;
+  object-fit: contain;
+}
+
+/* =========================================
+2. SOBRE NOSOTROS + CARTAS DE MIEMBROS (1920x1080)
+   ========================================= */
+.about-section {
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  overflow: hidden;
+}
+
+.about-left {
+  width: 960px;
+  height: 1080px;
+  background-color: #f4f3ef;
+  background-image: url("/imagesPrincipal/descarga.jpg");
+  background-size: 960px 1080px;
+  background-repeat: no-repeat;
+  padding: 130px 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.about-left h2 {
+  font-size: 64px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #141414;
+}
+
+.about-left p {
+  font-size: 24px;
+  line-height: 1.45;
+  color: #222222;
+}
+
+.about-right {
+  width: 960px;
+  height: 1080px;
+  background-color: #365f6b;
+  background-image: url("/imagesPrincipal/4e794629b3d7623de9b98d09b8b03e4e.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.members-grid {
+  width: 820px;
+  height: 920px;
+  display: grid;
+  grid-template-columns: 360px 360px;
+  grid-template-rows: 430px 430px;
+  justify-content: space-between;
+  align-content: space-between;
+}
+
+/* Medidas fijas solicitadas para las cartas con caras */
+.member-card {
+  width: 360px;
+  height: 430px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.member-frame {
+  width: 310px;
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.member-frame img {
+  width: 310px;
+  height: 350px;
+  object-fit: cover;
+}
+
+.member-name {
+  width: 260px;
+  height: 62px;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  border-radius: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+}
+
+/* =========================================
+3. NUESTROS PROYECTOS (1920x1080)
+   ========================================= */
+.projects-section {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  background-color: #f4f3ef;
+
+  background-size: 1920px 1080px;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.projects-title {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #141414;
+}
+
+.showcase-stage {
+  position: relative;
+  width: 540px;
+  height: 680px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.project-rotator-box {
+  width: 430px;
+  height: 580px;
+  overflow: hidden;
+  background-color: #141414;
+}
+
+.project-rotator-box img {
+  width: 430px;
+  height: 580px;
+  object-fit: cover;
+}
+
+.project-overlay-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 540px;
+  height: 680px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.rotator-controls {
+  width: 540px;
+  height: 54px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rotator-controls button {
+  width: 160px;
+  height: 46px;
+  background-color: #141414;
+  color: #ffffff;
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#proyecto-caption {
+  font-size: 18px;
+  font-weight: 700;
+  color: #141414;
+}
+
+/* =========================================
+4. FOOTER NEGRO
+   ========================================= */
+.site-footer {
+  width: 1920px;
+  height: 220px;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding: 36px 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.footer-top-info {
+  font-size: 20px;
+}
+
+.footer-top-info a {
+  color: #f4c430;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.footer-ig-list {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.ig-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.ig-item:hover {
+  color: #f4c430;
+}
+
+.ig-icon {
+  width: 24px;
+  height: 24px;
+}
